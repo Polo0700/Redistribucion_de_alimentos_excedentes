@@ -73,18 +73,14 @@ Route::prefix('v1')->group(function () {
 |  - EnsureEsAdmin  -> solo tokens del modelo Administrador
 |  - EnsureEsCliente -> solo tokens del modelo CuentaAcceso (clientes)
 |
-| ACTIVIDAD 5.1: la autenticación del módulo administrativo queda
-| comentada temporalmente para que el frontend consuma la API sin
-| Bearer Token. Restaurar en la Actividad 5.2.
+| ACTIVIDAD 5.1: la autenticación del módulo administrativo quedó
+| comentada temporalmente para que el frontend consumiera la API sin
+| Bearer Token. Restaurada en la Actividad 5.2.
 */
-// Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
-Route::prefix('v1')->group(function () {
+Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
 
     // ---------------- Módulo administrativo (/api/v1/admin) ----------------
-    // ACTIVIDAD 5.1: EnsureEsAdmin comentado. Depende de un usuario
-    // autenticado: sin auth:sanctum siempre respondería 403.
-    // Route::prefix('admin')->middleware(EnsureEsAdmin::class)->group(function () {
-    Route::prefix('admin')->group(function () {
+    Route::prefix('admin')->middleware(EnsureEsAdmin::class)->group(function () {
 
         Route::post('/logout', [AuthAdminController::class, 'out'])->name('admin.logout');
 
