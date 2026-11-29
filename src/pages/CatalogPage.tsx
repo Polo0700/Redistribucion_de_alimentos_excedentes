@@ -1,0 +1,49 @@
+import { Link } from 'react-router-dom'
+import { PageHeader } from '../components/PageHeader'
+
+const mockItems = [
+  { id: 1, name: 'Manzanas', category: 'Frutas', qty: '24 kg', status: 'Disponible', image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80' },
+  { id: 2, name: 'Pan integral', category: 'Panadería', qty: '15 pzas', status: 'Disponible', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80' },
+  { id: 3, name: 'Leche', category: 'Lácteos', qty: '10 L', status: 'Limitado', image: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&q=80' },
+  { id: 4, name: 'Arroz', category: 'Granos', qty: '30 kg', status: 'Disponible', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80' },
+]
+
+export default function CatalogPage() {
+  return (
+    <div>
+      <PageHeader
+        title="Catálogo público"
+        description="5.3 · Diseño UI. Alimentos disponibles para consulta pública (mock)."
+      />
+
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+        <input className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm" placeholder="Buscar alimento..." />
+        <select className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
+          <option>Todas las categorías</option><option>Frutas</option><option>Panadería</option>
+        </select>
+        <select className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
+          <option>Disponibilidad</option><option>Disponible</option><option>Limitado</option>
+        </select>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {mockItems.map((item) => (
+          <article key={item.id} className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
+            <img src={item.image} alt={item.name} className="h-40 w-full object-cover" />
+            <div className="p-4">
+              <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{item.category}</p>
+              <h2 className="mt-1 font-semibold text-gray-900">{item.name}</h2>
+              <p className="mt-1 text-sm text-gray-500">{item.qty}</p>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700">{item.status}</span>
+                <Link to={`/catalogo/${item.id}`} className="text-sm font-medium text-emerald-700 hover:underline">
+                  Ver detalle
+                </Link>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  )
+}

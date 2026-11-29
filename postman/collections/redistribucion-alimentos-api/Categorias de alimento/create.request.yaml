@@ -1,5 +1,0 @@
-$kind: http-request
-name: 'Datos para el formulario de creacion'
-method: GET
-url: '{{baseUrl}}/categorias/create'
-order: 9000

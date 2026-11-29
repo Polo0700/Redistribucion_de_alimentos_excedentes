@@ -1,0 +1,52 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { PublicLayout } from './layout/PublicLayout'
+import AboutPage from './pages/AboutPage'
+import CartPage from './pages/CartPage'
+import CatalogPage from './pages/CatalogPage'
+import LoginPage from './pages/LoginPage'
+import MyOrdersPage from './pages/MyOrdersPage'
+import MyRequestsPage from './pages/MyRequestsPage'
+import PaymentPage from './pages/PaymentPage'
+import ProductDetailPage from './pages/ProductDetailPage'
+import ProfilePage from './pages/ProfilePage'
+import RegisterPage from './pages/RegisterPage'
+import ReservationsPage from './pages/ReservationsPage'
+import WishlistPage from './pages/WishlistPage'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<Navigate to="/catalogo" replace />} />
+        <Route path="/catalogo" element={<CatalogPage />} />
+        <Route path="/catalogo/:id" element={<ProductDetailPage />} />
+        <Route path="/informacion" element={<AboutPage />} />
+
+        {/* 5.4 - Área privada cliente (diseño) */}
+        <Route path="/registro" element={<RegisterPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/perfil" element={<ProfilePage />} />
+        <Route path="/mis-solicitudes" element={<MyRequestsPage />} />
+
+        {/* 5.7 - Interacciones temporales (diseño) */}
+        <Route path="/carrito" element={<CartPage />} />
+        <Route path="/favoritos" element={<WishlistPage />} />
+        <Route path="/apartados" element={<ReservationsPage />} />
+
+        {/* 5.9 / 5.10 - Operaciones y pago (diseño) */}
+        <Route path="/mis-pedidos" element={<MyOrdersPage />} />
+        <Route path="/pago" element={<PaymentPage />} />
+
+        <Route
+          path="*"
+          element={
+            <div className="mx-auto max-w-xl rounded-xl border border-gray-200 bg-white p-10 text-center">
+              <h2 className="text-lg font-semibold text-gray-900">Página no encontrada</h2>
+              <p className="mt-2 text-sm text-gray-500">La ruta solicitada no existe.</p>
+            </div>
+          }
+        />
+      </Route>
+    </Routes>
+  )
+}
