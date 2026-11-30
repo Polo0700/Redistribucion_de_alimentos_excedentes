@@ -52,7 +52,7 @@ export default function RegistroDetallePage() {
             <ul className="mt-2 space-y-1 text-sm text-gray-600">
               {solicitud.detalles.map((detalle, i) => (
                 <li key={detalle.id_detalle_solicitud ?? i}>
-                  {detalle.alimento?.nombre ?? `Alimento ${detalle.id_alimento}`} · {detalle.cantidad}
+                  {detalle.alimento?.nombre ?? `Alimento ${detalle.id_alimento}`} · {detalle.cantidad} kg
                 </li>
               ))}
             </ul>

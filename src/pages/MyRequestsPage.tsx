@@ -44,11 +44,15 @@ export default function MyRequestsPage() {
   async function crear(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     setError(null)
+    if (!nuevo.id_alimento) {
+      setError('Seleccione un alimento.')
+      return
+    }
     try {
       await crearRegistro({
         direccion_entrega: nuevo.direccion_entrega,
         observaciones: nuevo.observaciones || undefined,
-        id_alimento: Number(nuevo.id_alimento || alimentos[0]?.id_alimento || 0),
+        id_alimento: Number(nuevo.id_alimento),
         cantidad: Number(nuevo.cantidad),
       })
       setNuevo({ direccion_entrega: '', observaciones: '', id_alimento: 0, cantidad: 1 })
@@ -132,23 +136,24 @@ export default function MyRequestsPage() {
           <div>
             <label htmlFor="id_alimento" className="block text-sm font-medium text-gray-700">Alimento</label>
             <select
-              id="id_alimento" name="id_alimento"
-              value={nuevo.id_alimento}
+              id="id_alimento" name="id_alimento" required
+              value={nuevo.id_alimento ? String(nuevo.id_alimento) : ''}
               onChange={(e) => setNuevo((a) => ({ ...a, id_alimento: Number(e.target.value) }))}
               className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
             >
-              <option value={0}>Seleccione…</option>
+              <option value="" disabled>Seleccione…</option>
               {alimentos.map((a) => <option key={a.id_alimento} value={a.id_alimento}>{a.nombre}</option>)}
             </select>
           </div>
           <div>
-            <label htmlFor="cantidad" className="block text-sm font-medium text-gray-700">Cantidad</label>
+            <label htmlFor="cantidad" className="block text-sm font-medium text-gray-700">Cantidad (kg)</label>
             <input
               id="cantidad" name="cantidad" type="number" min="0.01" step="0.01" required
               value={nuevo.cantidad}
               onChange={(e) => setNuevo((a) => ({ ...a, cantidad: Number(e.target.value) }))}
               className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
             />
+            <p className="mt-1 text-xs text-gray-500">La cantidad se expresa en kilogramos.</p>
           </div>
         </div>
         <div>
