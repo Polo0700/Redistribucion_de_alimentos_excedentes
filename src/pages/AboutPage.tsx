@@ -1,26 +1,31 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import {
+  getInformacionSecciones,
+  type InformacionSecciones,
+} from '../services/catalogo'
+import { errorMessage } from '../services/errores'
 import { PageHeader } from '../components/PageHeader'
 import { Skeleton, StateBlock } from '../components/Skeleton'
 
-const mockStats = [
-  { label: 'Alimentos disponibles', value: '128' },
-  { label: 'Categorías activas', value: '12' },
-  { label: 'Donaciones recientes', value: '34' },
-  { label: 'Beneficiarios atendidos', value: '560' },
-]
-
-const mockNews = [
-  'Nueva campaña de recolección disponible esta semana.',
-  'Se agregaron categorías de productos frescos.',
-  'Horarios de entrega actualizados.',
-]
-
 export default function AboutPage() {
-  // UI lista para conectar lógica: cambia estos estados cuando integres fetch.
-  const [loading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [stats] = useState(mockStats)
-  const [news] = useState(mockNews)
+  const [info, setInfo] = useState<InformacionSecciones | null>(null)
+
+  useEffect(() => {
+    getInformacionSecciones()
+      .then(setInfo)
+      .catch((e: unknown) => setError(errorMessage(e)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const stats = info
+    ? [
+        { label: 'Alimentos disponibles', value: String(info.totalAlimentos) },
+        { label: 'Categorías activas', value: String(info.categorias.length) },
+        { label: 'Avisos publicados', value: String(info.avisos.length) },
+      ]
+    : []
 
   return (
     <div>
@@ -65,7 +70,7 @@ export default function AboutPage() {
         />
       )}
 
-      {!loading && !error && (
+      {!loading && !error && info && (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((s) => (
@@ -80,17 +85,18 @@ export default function AboutPage() {
             <section className="rounded-xl border border-stone-200 bg-white p-6">
               <h2 className="text-lg font-semibold">Acerca de la plataforma</h2>
               <p className="mt-3 text-sm leading-6 text-gray-600">
-                Esta interfaz pública mostrará información dinámica proveniente de la API: categorías activas,
-                contadores, avisos y novedades.
+                Los contadores y categorías se calculan desde la respuesta pública de{' '}
+                <code className="rounded bg-stone-100 px-1">/api/v1/cliente/catalogo</code>.
+                Categorías activas: {info.categorias.join(', ') || 'ninguna'}.
               </p>
             </section>
             <section className="rounded-xl border border-stone-200 bg-white p-6">
               <h2 className="text-lg font-semibold">Avisos / Novedades</h2>
-              {news.length === 0 ? (
+              {info.avisos.length === 0 ? (
                 <p className="mt-3 text-sm text-gray-500">No hay avisos por el momento.</p>
               ) : (
                 <ul className="mt-3 space-y-3 text-sm text-gray-600">
-                  {news.map((item) => (
+                  {info.avisos.map((item) => (
                     <li key={item} className="rounded-lg bg-stone-50 p-3">{item}</li>
                   ))}
                 </ul>

@@ -1,23 +1,14 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { PageHeader } from '../components/PageHeader'
-import { Skeleton, StateBlock } from '../components/Skeleton'
-
-type CatalogItem = {
-  id: number
-  name: string
-  category: string
-  qty: string
-  status: string
-  image: string
-}
-
-const mockItems: CatalogItem[] = [
-  { id: 1, name: 'Manzanas', category: 'Frutas', qty: '24 kg', status: 'Disponible', image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&q=80' },
-  { id: 2, name: 'Pan integral', category: 'Panadería', qty: '15 pzas', status: 'Disponible', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80' },
-  { id: 3, name: 'Leche', category: 'Lácteos', qty: '10 L', status: 'Limitado', image: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&q=80' },
-  { id: 4, name: 'Arroz', category: 'Granos', qty: '30 kg', status: 'Disponible', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80' },
-]
+import { useEffect, useState } from "react";
+import {
+  getCatalogoPublico,
+  normalizarImagen,
+  type CatalogoItem,
+} from "../services/catalogo";
+import { errorMessage } from "../services/errores";
+import { IMAGEN_PLACEHOLDER } from "../config";
+import { Link } from "react-router-dom";
+import { PageHeader } from "../components/PageHeader";
+import { Skeleton, StateBlock } from "../components/Skeleton";
 
 function CatalogCardSkeleton() {
   return (
@@ -33,14 +24,21 @@ function CatalogCardSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default function CatalogPage() {
   // UI lista para conectar lógica: cambia estos estados cuando integres fetch.
-  const [loading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [items] = useState<CatalogItem[]>(mockItems)
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [items, setItems] = useState<CatalogoItem[]>([]);
+
+  useEffect(() => {
+    getCatalogoPublico()
+      .then(setItems)
+      .catch((e) => setError(errorMessage(e)))
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
     <div>
@@ -50,7 +48,10 @@ export default function CatalogPage() {
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <input className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm" placeholder="Buscar alimento..." />
+        <input
+          className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
+          placeholder="Buscar alimento..."
+        />
         <select className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
           <option>Todas las categorías</option>
           <option>Frutas</option>
@@ -64,7 +65,10 @@ export default function CatalogPage() {
       </div>
 
       {loading && (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Cargando catálogo">
+        <div
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          aria-label="Cargando catálogo"
+        >
           {Array.from({ length: 8 }).map((_, i) => (
             <CatalogCardSkeleton key={i} />
           ))}
@@ -90,15 +94,34 @@ export default function CatalogPage() {
       {!loading && !error && items.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
-            <article key={item.id} className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
-              <img src={item.image} alt={item.name} className="h-40 w-full object-cover" />
+            <article
+              key={item.id_alimento}
+              className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm"
+            >
+              <img
+                src={normalizarImagen(item.imagen_url)}
+                alt={item.nombre}
+                onError={(e) => {
+                  e.currentTarget.src = IMAGEN_PLACEHOLDER;
+                }}
+                className="h-40 w-full object-cover"
+              />
               <div className="p-4">
-                <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{item.category}</p>
-                <h2 className="mt-1 font-semibold text-gray-900">{item.name}</h2>
-                <p className="mt-1 text-sm text-gray-500">{item.qty}</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">
+                  {item.categoria?.nombre ?? "Sin categoría"}
+                </p>
+                <h2 className="mt-1 font-semibold text-gray-900">
+                  {item.nombre}
+                </h2>
+                <p className="mt-1 text-sm text-gray-500">{item.descripcion}</p>
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700">{item.status}</span>
-                  <Link to={`/catalogo/${item.id}`} className="text-sm font-medium text-emerald-700 hover:underline">
+                  <span className="rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-700">
+                    {item.estado ? "Disponible" : "No disponible"}
+                  </span>
+                  <Link
+                    to={`/catalogo/${item.id_alimento}`}
+                    className="text-sm font-medium text-emerald-700 hover:underline"
+                  >
                     Ver detalle
                   </Link>
                 </div>
@@ -108,5 +131,5 @@ export default function CatalogPage() {
         </div>
       )}
     </div>
-  )
+  );
 }
