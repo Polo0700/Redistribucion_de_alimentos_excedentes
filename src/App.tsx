@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { RequireAuth } from './components/RequireAuth'
 import { PublicLayout } from './layout/PublicLayout'
 import AboutPage from './pages/AboutPage'
 import CartPage from './pages/CartPage'
@@ -9,6 +10,7 @@ import MyRequestsPage from './pages/MyRequestsPage'
 import PaymentPage from './pages/PaymentPage'
 import ProductDetailPage from './pages/ProductDetailPage'
 import ProfilePage from './pages/ProfilePage'
+import RegistroDetallePage from './pages/RegistroDetallePage'
 import RegisterPage from './pages/RegisterPage'
 import ReservationsPage from './pages/ReservationsPage'
 import WishlistPage from './pages/WishlistPage'
@@ -22,11 +24,16 @@ export default function App() {
         <Route path="/catalogo/:id" element={<ProductDetailPage />} />
         <Route path="/informacion" element={<AboutPage />} />
 
-        {/* 5.4 - Área privada cliente (diseño) */}
+        {/* 5.4 - Autenticación pública */}
         <Route path="/registro" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/perfil" element={<ProfilePage />} />
-        <Route path="/mis-solicitudes" element={<MyRequestsPage />} />
+
+        {/* 5.4 - Área privada: Route Guard */}
+        <Route element={<RequireAuth />}>
+          <Route path="/perfil" element={<ProfilePage />} />
+          <Route path="/mis-solicitudes" element={<MyRequestsPage />} />
+          <Route path="/mis-solicitudes/:id" element={<RegistroDetallePage />} />
+        </Route>
 
         {/* 5.7 - Interacciones temporales (diseño) */}
         <Route path="/carrito" element={<CartPage />} />

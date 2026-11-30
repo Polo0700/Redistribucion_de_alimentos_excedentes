@@ -1,5 +1,7 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ShoppingCart, Heart, User } from 'lucide-react'
+import { cerrarSesion } from '../services/auth'
+import { leerSesion } from '../services/sesion'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   [
@@ -8,6 +10,15 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
   ].join(' ')
 
 export function PublicLayout() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const sesion = leerSesion()
+
+  async function salir() {
+    await cerrarSesion()
+    navigate('/catalogo')
+  }
+
   return (
     <div className="min-h-screen bg-stone-50 text-gray-900">
       <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/95 backdrop-blur">
@@ -18,7 +29,8 @@ export function PublicLayout() {
           <nav className="hidden items-center gap-6 md:flex">
             <NavLink to="/catalogo" className={navClass}>Catálogo</NavLink>
             <NavLink to="/informacion" className={navClass}>Información</NavLink>
-            <NavLink to="/mis-pedidos" className={navClass}>Mis pedidos</NavLink>
+            {sesion && <NavLink to="/mis-solicitudes" className={navClass}>Mis solicitudes</NavLink>}
+            {sesion && <NavLink to="/perfil" className={navClass}>Mi perfil</NavLink>}
           </nav>
           <div className="flex items-center gap-3 text-gray-600">
             <NavLink to="/favoritos" className="rounded-md p-2 hover:bg-stone-100" aria-label="Favoritos">
@@ -27,9 +39,22 @@ export function PublicLayout() {
             <NavLink to="/carrito" className="rounded-md p-2 hover:bg-stone-100" aria-label="Carrito">
               <ShoppingCart size={18} />
             </NavLink>
-            <NavLink to="/login" className="rounded-md p-2 hover:bg-stone-100" aria-label="Cuenta">
-              <User size={18} />
-            </NavLink>
+            {sesion ? (
+              <>
+                <span className="hidden text-xs text-gray-500 lg:inline" data-location={location.pathname}>{sesion.usuario.nombre}</span>
+                <button
+                  type="button"
+                  onClick={salir}
+                  className="rounded-md px-3 py-2 text-sm text-gray-600 hover:bg-stone-100"
+                >
+                  Cerrar sesión
+                </button>
+              </>
+            ) : (
+              <NavLink to="/login" className="rounded-md p-2 hover:bg-stone-100" aria-label="Iniciar sesión">
+                <User size={18} />
+              </NavLink>
+            )}
           </div>
         </div>
       </header>
