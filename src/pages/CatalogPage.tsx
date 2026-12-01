@@ -7,6 +7,7 @@ import {
 import { errorMessage } from "../services/errores";
 import { IMAGEN_PLACEHOLDER } from "../config";
 import { Link } from "react-router-dom";
+import { useTemporal } from "../context/TemporalContext";
 import { PageHeader } from "../components/PageHeader";
 import { Skeleton, StateBlock } from "../components/Skeleton";
 
@@ -32,6 +33,8 @@ export default function CatalogPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [items, setItems] = useState<CatalogoItem[]>([]);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const { agregarCarrito, agregarFavorito, favoritos } = useTemporal();
 
   useEffect(() => {
     getCatalogoPublico()
@@ -46,6 +49,12 @@ export default function CatalogPage() {
         title="Catálogo público"
         description="5.3 · Alimentos disponibles para consulta pública."
       />
+
+      {aviso && (
+        <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+          {aviso}
+        </p>
+      )}
 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <input
@@ -124,6 +133,37 @@ export default function CatalogPage() {
                   >
                     Ver detalle
                   </Link>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <button
+                    type="button"
+                    disabled={!item.estado}
+                    onClick={() => {
+                      agregarCarrito(item.id_alimento, 1);
+                      setAviso(`"${item.nombre}" agregado al carrito (1 kg).`);
+                    }}
+                    className="flex-1 rounded-lg bg-emerald-700 px-2 py-1.5 text-xs font-medium text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-stone-300"
+                  >
+                    Agregar al carrito
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!item.estado}
+                    onClick={() => {
+                      const yaEsta = favoritos.some(
+                        (f) => f.id_alimento === item.id_alimento,
+                      );
+                      if (yaEsta) {
+                        setAviso("Ya está en favoritos.");
+                        return;
+                      }
+                      agregarFavorito(item.id_alimento);
+                      setAviso(`"${item.nombre}" guardado en favoritos.`);
+                    }}
+                    className="rounded-lg border border-stone-300 px-2 py-1.5 text-xs text-gray-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:text-stone-400"
+                  >
+                    ♥
+                  </button>
                 </div>
               </div>
             </article>

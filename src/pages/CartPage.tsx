@@ -1,37 +1,191 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getCatalogoPublico, normalizarImagen, type CatalogoItem } from '../services/catalogo'
+import { errorMessage } from '../services/errores'
+import { IMAGEN_PLACEHOLDER } from '../config'
+import { useTemporal } from '../context/TemporalContext'
 import { PageHeader } from '../components/PageHeader'
-
-const items = [
-  { id: 1, name: 'Manzanas', qty: 2, unit: 'kg' },
-  { id: 2, name: 'Arroz', qty: 1, unit: 'kg' },
-]
+import { Skeleton, StateBlock } from '../components/Skeleton'
 
 export default function CartPage() {
-  return (
-    <div>
-      <PageHeader title="Carrito" description="5.7 · Diseño UI. Carrito temporal (sesión/cookies/localStorage)." />
-      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+  const { carrito, cambiarCantidad, quitarCarrito, vaciarCarrito } = useTemporal()
+  const [items, setItems] = useState<CatalogoItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [aviso, setAviso] = useState<string | null>(null)
+
+  useEffect(() => {
+    getCatalogoPublico()
+      .then(setItems)
+      .catch((e) => setError(errorMessage(e)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  // Hidratación: el storage solo guarda IDs; nombre, imagen y categoría vienen de la API.
+  const porId = useMemo(() => new Map(items.map((item) => [item.id_alimento, item])), [items])
+  const totalKg = carrito.reduce((suma, linea) => suma + linea.cantidad, 0)
+
+  function ajustar(id: number, cantidad: number) {
+    try {
+      cambiarCantidad(id, cantidad)
+      setAviso(null)
+    } catch (e) {
+      setAviso(e instanceof Error ? e.message : 'Cantidad inválida')
+    }
+  }
+
+  if (loading) {
+    return (
+      <div>
+        <PageHeader title="Carrito" description="5.7 · Carrito temporal del visitante." />
         <div className="space-y-3">
-          {items.map((item) => (
-            <div key={item.id} className="flex items-center justify-between rounded-xl border border-stone-200 bg-white p-4">
-              <div>
-                <p className="font-medium">{item.name}</p>
-                <p className="text-sm text-gray-500">{item.qty} {item.unit}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button className="rounded border border-stone-300 px-2 py-1 text-sm">-</button>
-                <span className="text-sm">{item.qty}</span>
-                <button className="rounded border border-stone-300 px-2 py-1 text-sm">+</button>
-                <button className="ml-2 text-sm text-red-600 hover:underline">Quitar</button>
-              </div>
-            </div>
+          {[1, 2].map((n) => (
+            <Skeleton key={n} className="h-24 w-full rounded-xl" />
           ))}
         </div>
-        <aside className="rounded-xl border border-stone-200 bg-white p-5 h-fit">
-          <h2 className="font-semibold">Resumen</h2>
-          <p className="mt-2 text-sm text-gray-500">2 productos seleccionados.</p>
-          <button className="mt-4 w-full rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white">Continuar</button>
-        </aside>
       </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div>
+        <PageHeader title="Carrito" description="5.7 · Carrito temporal del visitante." />
+        <StateBlock title="No se pudo cargar el carrito" description={error} />
+      </div>
+    )
+  }
+
+  return (
+    <div>
+      <PageHeader
+        title="Carrito"
+        description="5.7 · Datos temporales de la visita actual (sessionStorage)."
+        action={
+          carrito.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => {
+                vaciarCarrito()
+                setAviso('Carrito vaciado.')
+              }}
+              className="text-sm text-red-600 hover:underline"
+            >
+              Vaciar carrito
+            </button>
+          ) : undefined
+        }
+      />
+
+      {aviso && (
+        <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">{aviso}</p>
+      )}
+
+      {carrito.length === 0 ? (
+        <StateBlock
+          title="Tu carrito está vacío"
+          description="Agrega alimentos desde el catálogo para preparar tu distribución."
+          actionLabel="Ir al catálogo"
+          onAction={() => { window.location.href = '/catalogo' }}
+        />
+      ) : (
+        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+          <div className="space-y-3">
+            {carrito.map((linea) => {
+              const item = porId.get(linea.id_alimento)
+              return (
+                <div
+                  key={linea.id_alimento}
+                  className="flex items-center justify-between gap-4 rounded-xl border border-stone-200 bg-white p-4"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <img
+                      src={item ? normalizarImagen(item.imagen_url) : IMAGEN_PLACEHOLDER}
+                      alt={item?.nombre ?? 'Alimento'}
+                      onError={(e) => { e.currentTarget.src = IMAGEN_PLACEHOLDER }}
+                      className="h-16 w-16 shrink-0 rounded-lg object-cover"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">
+                        {item?.nombre ?? 'Ya no está en el catálogo'}
+                      </p>
+                      <p className="text-xs text-gray-500">
+                        {item?.categoria?.nombre ?? 'Sin categoría'}
+                      </p>
+                      {item && !item.estado && (
+                        <p className="text-xs text-amber-700">No disponible actualmente</p>
+                      )}
+                      <p className="text-xs text-emerald-700">Sin costo · Donación</p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => ajustar(linea.id_alimento, Number((linea.cantidad - 0.01).toFixed(2)))}
+                      className="rounded border border-stone-300 px-2 py-1 text-sm"
+                      aria-label="Disminuir"
+                    >
+                      −
+                    </button>
+                    <input
+                      type="number"
+                      min="0.01"
+                      step="0.01"
+                      value={linea.cantidad}
+                      onChange={(event) => ajustar(linea.id_alimento, Number(event.target.value))}
+                      className="w-20 rounded border border-stone-300 px-2 py-1 text-center text-sm"
+                      aria-label="Cantidad en kilogramos"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => ajustar(linea.id_alimento, Number((linea.cantidad + 0.01).toFixed(2)))}
+                      className="rounded border border-stone-300 px-2 py-1 text-sm"
+                      aria-label="Aumentar"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => quitarCarrito(linea.id_alimento)}
+                      className="ml-2 text-sm text-red-600 hover:underline"
+                    >
+                      Quitar
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          <aside className="h-fit rounded-xl border border-stone-200 bg-white p-5">
+            <h2 className="font-semibold">Resumen</h2>
+            <p className="mt-2 text-sm text-gray-500">Sin costo · Donación</p>
+            <dl className="mt-4 space-y-2 text-sm">
+              <div className="flex justify-between">
+                <dt className="text-gray-500">Subtotal</dt>
+                <dd className="font-medium">{totalKg.toFixed(2)} kg</dd>
+              </div>
+              <div className="flex justify-between border-t border-stone-200 pt-2">
+                <dt className="font-medium">Total a distribuir</dt>
+                <dd className="font-semibold text-emerald-700">{totalKg.toFixed(2)} kg</dd>
+              </div>
+            </dl>
+            <button
+              type="button"
+              className="mt-4 w-full cursor-not-allowed rounded-lg bg-stone-300 px-4 py-2 text-sm font-medium text-white"
+              title="Disponible en la actividad 5.9"
+            >
+              Continuar (5.9)
+            </button>
+            <p className="mt-2 text-xs text-gray-500">
+              El pedido definitivo se creará en la actividad 5.9.
+            </p>
+            <Link to="/catalogo" className="mt-3 block text-sm text-emerald-700 hover:underline">
+              Seguir explorando
+            </Link>
+          </aside>
+        </div>
+      )}
     </div>
   )
 }

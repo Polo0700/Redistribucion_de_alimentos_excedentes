@@ -6,6 +6,8 @@ import {
   type Alimento,
 } from "../services/catalogo";
 import { ApiError, errorMessage } from "../services/errores";
+import { useTemporal } from "../context/TemporalContext";
+import { fechaPorDefecto, hoy } from "../services/temporal";
 import { IMAGEN_PLACEHOLDER } from "../config";
 import { PageHeader } from "../components/PageHeader";
 import { Skeleton, StateBlock } from "../components/Skeleton";
@@ -20,6 +22,11 @@ function ProductDetail({ id }: { id?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(!id);
   const [alimento, setAlimento] = useState<Alimento | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
+  const [cantidad, setCantidad] = useState("1");
+  const [fechaLimite, setFechaLimite] = useState(fechaPorDefecto);
+  const { agregarCarrito, agregarFavorito, crearApartado, favoritos } =
+    useTemporal();
 
   useEffect(() => {
     if (!id) return;
@@ -129,14 +136,91 @@ function ProductDetail({ id }: { id?: string }) {
               </div>
             </dl>
 
+            {aviso && (
+              <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                {aviso}
+              </p>
+            )}
+
             <div className="mt-8 flex gap-3">
-              <button className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800">
+              <button
+                type="button"
+                disabled={!alimento.estado}
+                onClick={() => {
+                  agregarCarrito(alimento.id_alimento, 1);
+                  setAviso("Agregado al carrito (1 kg). Sin costo · Donación.");
+                }}
+                className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-stone-300"
+              >
                 Agregar al carrito
               </button>
-              <button className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-stone-50">
+              <button
+                type="button"
+                disabled={!alimento.estado}
+                onClick={() => {
+                  if (favoritos.some((f) => f.id_alimento === alimento.id_alimento)) {
+                    setAviso("Ya está en favoritos.");
+                    return;
+                  }
+                  agregarFavorito(alimento.id_alimento);
+                  setAviso("Guardado en favoritos.");
+                }}
+                className="rounded-lg border border-stone-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-stone-50 disabled:cursor-not-allowed disabled:text-stone-400"
+              >
                 Guardar en favoritos
               </button>
             </div>
+
+            <form
+              className="mt-6 space-y-3 rounded-lg border border-stone-200 p-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                try {
+                  crearApartado(
+                    alimento.id_alimento,
+                    Number(cantidad),
+                    fechaLimite,
+                  );
+                  setAviso(`Apartado creado por ${cantidad} kg hasta ${fechaLimite}.`);
+                } catch (error) {
+                  setAviso(
+                    error instanceof Error ? error.message : "No se pudo apartar",
+                  );
+                }
+              }}
+            >
+              <p className="text-sm font-medium text-gray-900">Apartar temporalmente</p>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="text-xs text-gray-600">
+                  Cantidad (kg)
+                  <input
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    value={cantidad}
+                    onChange={(event) => setCantidad(event.target.value)}
+                    className="mt-1 w-full rounded border border-stone-300 px-2 py-1 text-sm"
+                  />
+                </label>
+                <label className="text-xs text-gray-600">
+                  Fecha límite
+                  <input
+                    type="date"
+                    min={hoy()}
+                    value={fechaLimite}
+                    onChange={(event) => setFechaLimite(event.target.value)}
+                    className="mt-1 w-full rounded border border-stone-300 px-2 py-1 text-sm"
+                  />
+                </label>
+              </div>
+              <button
+                type="submit"
+                disabled={!alimento.estado}
+                className="rounded-lg bg-amber-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-amber-700 disabled:cursor-not-allowed disabled:bg-stone-300"
+              >
+                Apartar
+              </button>
+            </form>
           </div>
         </div>
       )}

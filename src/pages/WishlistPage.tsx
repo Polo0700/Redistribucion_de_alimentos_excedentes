@@ -1,26 +1,128 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getCatalogoPublico, normalizarImagen, type CatalogoItem } from '../services/catalogo'
+import { errorMessage } from '../services/errores'
+import { IMAGEN_PLACEHOLDER } from '../config'
+import { useTemporal } from '../context/TemporalContext'
 import { PageHeader } from '../components/PageHeader'
-
-const items = [
-  { id: 1, name: 'Leche', category: 'Lácteos' },
-  { id: 2, name: 'Pan integral', category: 'Panadería' },
-]
+import { Skeleton, StateBlock } from '../components/Skeleton'
 
 export default function WishlistPage() {
+  const { favoritos, agregarCarrito, quitarFavorito } = useTemporal()
+  const [items, setItems] = useState<CatalogoItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [aviso, setAviso] = useState<string | null>(null)
+
+  useEffect(() => {
+    getCatalogoPublico()
+      .then(setItems)
+      .catch((e) => setError(errorMessage(e)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const porId = useMemo(() => new Map(items.map((item) => [item.id_alimento, item])), [items])
+
+  if (loading) {
+    return (
+      <div>
+        <PageHeader title="Favoritos" description="5.7 · Lista de deseos del visitante." />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((n) => <Skeleton key={n} className="h-52 rounded-xl" />)}
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div>
+        <PageHeader title="Favoritos" description="5.7 · Lista de deseos del visitante." />
+        <StateBlock title="No se pudo cargar favoritos" description={error} />
+      </div>
+    )
+  }
+
   return (
     <div>
-      <PageHeader title="Favoritos" description="5.7 · Diseño UI. Lista de deseos/favoritos." />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => (
-          <div key={item.id} className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-wide text-emerald-700">{item.category}</p>
-            <h2 className="mt-1 font-semibold">{item.name}</h2>
-            <div className="mt-4 flex gap-2">
-              <button className="rounded-lg bg-emerald-700 px-3 py-2 text-sm text-white">Agregar al carrito</button>
-              <button className="rounded-lg border border-stone-300 px-3 py-2 text-sm text-gray-700">Quitar</button>
-            </div>
-          </div>
-        ))}
-      </div>
+      <PageHeader
+        title="Favoritos"
+        description="5.7 · Preferencias conservadas en localStorage."
+        action={
+          favoritos.length > 0 ? (
+            <span className="text-sm text-gray-500">{favoritos.length} guardados</span>
+          ) : undefined
+        }
+      />
+
+      {aviso && (
+        <p className="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{aviso}</p>
+      )}
+
+      {favoritos.length === 0 ? (
+        <StateBlock
+          title="Aún no tienes favoritos"
+          description="Guarda alimentos del catálogo para verlos aquí después de cerrar el navegador."
+          actionLabel="Ir al catálogo"
+          onAction={() => { window.location.href = '/catalogo' }}
+        />
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {favoritos.map((favorito) => {
+            const item = porId.get(favorito.id_alimento)
+            return (
+              <article key={favorito.id_alimento} className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
+                <img
+                  src={item ? normalizarImagen(item.imagen_url) : IMAGEN_PLACEHOLDER}
+                  alt={item?.nombre ?? 'Alimento'}
+                  onError={(e) => { e.currentTarget.src = IMAGEN_PLACEHOLDER }}
+                  className="h-36 w-full object-cover"
+                />
+                <div className="p-4">
+                  <p className="text-xs uppercase tracking-wide text-emerald-700">
+                    {item?.categoria?.nombre ?? 'Sin categoría'}
+                  </p>
+                  <h2 className="mt-1 font-semibold">
+                    {item?.nombre ?? 'Ya no está en el catálogo'}
+                  </h2>
+                  <p className="mt-1 text-xs text-gray-500">
+                    Agregado el {favorito.fecha_agregado}
+                  </p>
+                  {item && !item.estado && (
+                    <p className="mt-1 text-xs text-amber-700">No disponible actualmente</p>
+                  )}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link
+                      to={`/catalogo/${favorito.id_alimento}`}
+                      className="rounded-lg border border-stone-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-stone-50"
+                    >
+                      Ver detalle
+                    </Link>
+                    <button
+                      type="button"
+                      disabled={!item?.estado}
+                      onClick={() => {
+                        agregarCarrito(favorito.id_alimento, 1)
+                        setAviso('Agregado al carrito (1 kg).')
+                      }}
+                      className="rounded-lg bg-emerald-700 px-3 py-1.5 text-sm text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-stone-300"
+                    >
+                      Agregar al carrito
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => quitarFavorito(favorito.id_alimento)}
+                      className="rounded-lg px-2 py-1.5 text-sm text-red-600 hover:underline"
+                    >
+                      Quitar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

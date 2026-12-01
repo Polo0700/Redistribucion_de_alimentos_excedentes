@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { ShoppingCart, Heart, User } from 'lucide-react'
+import { ShoppingCart, Heart, User, Calendar } from 'lucide-react'
+import { useTemporal } from '../context/TemporalContext'
 import { cerrarSesion } from '../services/auth'
 import { leerSesion } from '../services/sesion'
 
@@ -13,6 +14,7 @@ export function PublicLayout() {
   const navigate = useNavigate()
   const location = useLocation()
   const sesion = leerSesion()
+  const { contadores } = useTemporal()
 
   async function salir() {
     await cerrarSesion()
@@ -29,15 +31,34 @@ export function PublicLayout() {
           <nav className="hidden items-center gap-6 md:flex">
             <NavLink to="/catalogo" className={navClass}>Catálogo</NavLink>
             <NavLink to="/informacion" className={navClass}>Información</NavLink>
+            <NavLink to="/apartados" className={navClass}>Apartados</NavLink>
             {sesion && <NavLink to="/mis-solicitudes" className={navClass}>Mis solicitudes</NavLink>}
             {sesion && <NavLink to="/perfil" className={navClass}>Mi perfil</NavLink>}
           </nav>
           <div className="flex items-center gap-3 text-gray-600">
-            <NavLink to="/favoritos" className="rounded-md p-2 hover:bg-stone-100" aria-label="Favoritos">
+            <NavLink to="/favoritos" className="relative rounded-md p-2 hover:bg-stone-100" aria-label="Favoritos">
               <Heart size={18} />
+              {contadores.favoritos > 0 && (
+                <span className="absolute -right-1 -top-1 rounded-full bg-emerald-700 px-1.5 text-[10px] font-bold text-white">
+                  {contadores.favoritos}
+                </span>
+              )}
             </NavLink>
-            <NavLink to="/carrito" className="rounded-md p-2 hover:bg-stone-100" aria-label="Carrito">
+            <NavLink to="/apartados" className="relative rounded-md p-2 hover:bg-stone-100" aria-label="Apartados">
+              <Calendar size={18} />
+              {contadores.apartados > 0 && (
+                <span className="absolute -right-1 -top-1 rounded-full bg-amber-600 px-1.5 text-[10px] font-bold text-white">
+                  {contadores.apartados}
+                </span>
+              )}
+            </NavLink>
+            <NavLink to="/carrito" className="relative rounded-md p-2 hover:bg-stone-100" aria-label="Carrito">
               <ShoppingCart size={18} />
+              {contadores.carrito > 0 && (
+                <span className="absolute -right-1 -top-1 rounded-full bg-emerald-700 px-1.5 text-[10px] font-bold text-white">
+                  {contadores.carrito}
+                </span>
+              )}
             </NavLink>
             {sesion ? (
               <>
