@@ -18,6 +18,11 @@ import {
   type EstadoTemporal,
 } from "../services/temporal";
 
+/** Esto es un tipo que se le le da el valor de estado temporal
+ * mas las funciones dentro de los llaves
+ * @alias ValorTemporal
+ * @type EstadoTemporal: es el tipo de estado temporal que se le da a la variable
+ */
 type ValorTemporal = EstadoTemporal & {
   agregarCarrito(id: number, cantidad?: number): void;
   cambiarCantidad(id: number, cantidad: number): void;
@@ -31,8 +36,16 @@ type ValorTemporal = EstadoTemporal & {
   contadores: { carrito: number; favoritos: number; apartados: number };
 };
 
+/** Esto crea un placeholder para el createContext con los parametros
+ * de ValorTemporal o null y inicializa el contexto con null
+ */
 const TemporalContext = createContext<ValorTemporal | null>(null);
-
+/** Esta funcion crea un provider que es como un contenedor
+ * que da los datos de ValorTemporal a todos los componentes hijos que esten dentro de el
+ * asi mismo mantiene el estado actualizado y sincronizado con el localStorage y sessionStorage
+ * @param children: son los componentes hijos que estaran dentro del provider son del tipo ReactNode que es un tipo de react
+ * @returns: el provider con los datos importantes de ValorTemporal y los componentes hijos dentro de el
+ */
 export function TemporalProvider({ children }: { children: ReactNode }) {
   const [estado, setEstado] = useState<EstadoTemporal>(() => leerEstado());
 
@@ -42,7 +55,11 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
     window.addEventListener("storage", sincronizar);
     return () => window.removeEventListener("storage", sincronizar);
   }, []);
-
+  /**
+   * useMemo arma el objeto ValorTemporal con el estado, los contadores
+   * y las acciones. Cada acción guarda en el storage correspondiente:
+   * sessionStorage se pierde al cerrar la pestaña; localStorage no.
+   */
   const valor = useMemo<ValorTemporal>(() => {
     const aplicar = (parcial: Partial<EstadoTemporal>) => {
       const nuevo = { ...estado, ...parcial };
@@ -58,7 +75,11 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
           (a) => estadoApartado(a.fecha_limite) === "activo",
         ).length,
       },
-
+      /** Esta funcion agrega un elemento al carrito y si ya esta el elemento en el carrito, solo aumenta la cantidad
+       *  si la cantidad es negativa o cero, lanza un error
+       * @param id
+       * @param cantidad
+       */
       agregarCarrito(id, cantidad = 1) {
         const cant = normalizarCantidad(cantidad);
         const existe = estado.carrito.some((linea) => linea.id_alimento === id);
@@ -75,7 +96,12 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
         guardarCarrito(carrito);
         aplicar({ carrito });
       },
-
+      /** Esta funcion cambia una cantidad de un elemento del carrito,
+       *  si la cantidad es negativa o cero, lanza un error
+       * @param id: es el id del elemento que se quiere cambiar la cantidad
+       * @param cantidad: es la cantidad que se quiere cambiar, si es negativa o cero lanza un error
+       * @returns void: no retorna nada
+       */
       cambiarCantidad(id, cantidad) {
         const cant = normalizarCantidad(cantidad);
         const carrito = estado.carrito.map((linea) =>
@@ -84,7 +110,10 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
         guardarCarrito(carrito);
         aplicar({ carrito });
       },
-
+      /** Esta funcion quita un elemento del carrito
+       * @param id: es el id del elemento que se quiere quitar
+       * @returns void: no retorna nada
+       */
       quitarCarrito(id) {
         const carrito = estado.carrito.filter(
           (linea) => linea.id_alimento !== id,
@@ -92,12 +121,17 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
         guardarCarrito(carrito);
         aplicar({ carrito });
       },
-
+      /** Esta funcion solo vacia el carrito solo eso
+       * @returns void: no retorna nada
+       */
       vaciarCarrito() {
         guardarCarrito([]);
         aplicar({ carrito: [] });
       },
-
+      /** Esta funcion agrega un elemento a favoritos en caso de que este no lo duplica
+       * @param id: numero del elemento que se quiere agregar a favoritos
+       * @returns : void: no retorna nada
+       */
       agregarFavorito(id) {
         if (estado.favoritos.some((f) => f.id_alimento === id)) return;
         const favoritos = [
@@ -107,13 +141,24 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
         guardarFavoritos(favoritos);
         aplicar({ favoritos });
       },
-
+      /** Esta funcion quita un elemento de favoritos
+       * @param id: numero del elemento que se quiere quitar de favoritos
+       * @returns : void: no retorna nada
+       */
       quitarFavorito(id) {
         const favoritos = estado.favoritos.filter((f) => f.id_alimento !== id);
         guardarFavoritos(favoritos);
         aplicar({ favoritos });
       },
-
+      /** crea una zona para un nuevo elemento con su respectiva cantidad y fecha limite
+       *  si la fecha limite es menor a la fecha de hoy, lanza un error
+       *  si el elemento ya tiene un apartado activo, lanza un error
+       *  si la cantidad es negativa o cero, lanza un error
+       * @param id: numero del elemento que se quiere apartar
+       * @param cantidad: numero de la cantidad que se quiere apartar
+       * @param fechaLimite: string de la fecha limite en formato YYYY-MM-DD
+       * @returns void: no retorna nada
+       */
       crearApartado(id, cantidad, fechaLimite) {
         const cant = normalizarCantidad(cantidad);
         if (
@@ -138,13 +183,19 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
         guardarApartados(apartados);
         aplicar({ apartados });
       },
-
+      /** Esta funcion cancela un apartado de un elemento
+       * @param id: El numero del elemento que se quiere cancelar el apartado
+       * @returns void: no retorna nada
+       */
       cancelarApartado(id) {
         const apartados = estado.apartados.filter((a) => a.id_alimento !== id);
         guardarApartados(apartados);
         aplicar({ apartados });
       },
-
+      /** Esta funcion limpia los apartados vencidos, es decir,
+       *  los que tienen fecha limite menor a la fecha de hoy
+       * @returns void: no retorna nada
+       */
       limpiarVencidos() {
         const apartados = estado.apartados.filter(
           (a) => estadoApartado(a.fecha_limite) === "activo",
@@ -154,7 +205,10 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
       },
     };
   }, [estado]);
-
+  /** Devuelve el Provider con el valor calculado y los componentes hijos dentro.
+   *  @param children: son los componentes hijos que estaran dentro del provider
+   *  @returns: el provider con los datos importantes de ValorTemporal y los componentes hijos dentro de el
+   */
   return (
     <TemporalContext.Provider value={valor}>
       {children}

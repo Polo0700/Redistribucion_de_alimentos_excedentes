@@ -10,7 +10,9 @@ import { Link } from "react-router-dom";
 import { useTemporal } from "../context/TemporalContext";
 import { PageHeader } from "../components/PageHeader";
 import { Skeleton, StateBlock } from "../components/Skeleton";
-
+/** Esta funcion pinta un esqueleto de tarjeta de catalogo
+ * @returns el esqueleto de tarjeta de catalogo
+ */
 function CatalogCardSkeleton() {
   return (
     <div className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">
@@ -27,9 +29,10 @@ function CatalogCardSkeleton() {
     </div>
   );
 }
-
+/** esta funcion pinta la pagina de catalogo y usa las funciones basicas de la pagina
+ * @returns la pagina de catalogo con sus elementos y funciones basicas
+ */
 export default function CatalogPage() {
-  // UI lista para conectar lógica: cambia estos estados cuando integres fetch.
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [items, setItems] = useState<CatalogoItem[]>([]);

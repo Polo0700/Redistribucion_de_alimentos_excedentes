@@ -15,7 +15,9 @@ import RegistroDetallePage from "./pages/RegistroDetallePage";
 import RegisterPage from "./pages/RegisterPage";
 import ReservationsPage from "./pages/ReservationsPage";
 import WishlistPage from "./pages/WishlistPage";
-
+/** Esta funcion pinta la rutas que se usan
+ * @returns: las paginas que se usan en la aplicacion, con sus rutas y layouts correspondientes
+ */
 export default function App() {
   return (
     <TemporalProvider>

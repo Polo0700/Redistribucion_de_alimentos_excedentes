@@ -11,12 +11,18 @@ import { fechaPorDefecto, hoy } from "../services/temporal";
 import { IMAGEN_PLACEHOLDER } from "../config";
 import { PageHeader } from "../components/PageHeader";
 import { Skeleton, StateBlock } from "../components/Skeleton";
-
+/**
+ * Esta funcion pinta la pagina de detalle de producto
+ * @returns la pagina de detalle de producto con sus elementos
+ */
 export default function ProductDetailPage() {
   const { id } = useParams();
   return <ProductDetail key={id ?? "sin-id"} id={id} />;
 }
-
+/** Esta funcion le das una ID y te pinta el detalle del producto con esa ID
+ * @param id: es el id del producto que se quiere mostrar
+ * @returns la pagina de detalle del producto con sus elementos y funciones basicas
+ */
 function ProductDetail({ id }: { id?: string }) {
   const [loading, setLoading] = useState(Boolean(id));
   const [error, setError] = useState<string | null>(null);
@@ -158,7 +164,11 @@ function ProductDetail({ id }: { id?: string }) {
                 type="button"
                 disabled={!alimento.estado}
                 onClick={() => {
-                  if (favoritos.some((f) => f.id_alimento === alimento.id_alimento)) {
+                  if (
+                    favoritos.some(
+                      (f) => f.id_alimento === alimento.id_alimento,
+                    )
+                  ) {
                     setAviso("Ya está en favoritos.");
                     return;
                   }
@@ -181,15 +191,21 @@ function ProductDetail({ id }: { id?: string }) {
                     Number(cantidad),
                     fechaLimite,
                   );
-                  setAviso(`Apartado creado por ${cantidad} kg hasta ${fechaLimite}.`);
+                  setAviso(
+                    `Apartado creado por ${cantidad} kg hasta ${fechaLimite}.`,
+                  );
                 } catch (error) {
                   setAviso(
-                    error instanceof Error ? error.message : "No se pudo apartar",
+                    error instanceof Error
+                      ? error.message
+                      : "No se pudo apartar",
                   );
                 }
               }}
             >
-              <p className="text-sm font-medium text-gray-900">Apartar temporalmente</p>
+              <p className="text-sm font-medium text-gray-900">
+                Apartar temporalmente
+              </p>
               <div className="grid grid-cols-2 gap-3">
                 <label className="text-xs text-gray-600">
                   Cantidad (kg)
