@@ -58,7 +58,7 @@ Route::prefix('v1')->group(function () {
         // registro: también público, porque aún no existe la cuenta
         Route::post('/register', [AuthClienteController::class, 'registrar'])->name('cliente.register');
 
-        // catálogo público (Actividad 4.4): consulta abierta sin token
+        // catálogo público consulta abierta sin token
         Route::get('/catalogo', [ClienteCatalogoController::class, 'index'])->name('cliente.catalogo.index');
 
         Route::get('/catalogo/{id}', [ClienteCatalogoController::class, 'show'])->whereNumber('id')->name('cliente.catalogo.show');
@@ -67,8 +67,7 @@ Route::prefix('v1')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| GRUPO ÚNICO PROTEGIDO: auth:sanctum (Actividad 4.4)
-|--------------------------------------------------------------------------
+| GRUPO ÚNICO PROTEGIDO: auth:sanctum |--------------------------------------------------------------------------
 | Todas las rutas de la API viven dentro de este grupo con middleware
 | auth:sanctum: sin Bearer Token válido responden 401 Unauthorized.
 | Dentro, cada módulo agrega su middleware de autorización (403):
@@ -176,9 +175,9 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     });
 
     // ---------------- Módulo del cliente (/api/v1/cliente) ----------------
-    // Los "registros propios" de la Actividad 4.4 son las solicitudes
+    // Los "registros propios" de la son las solicitudes
     // y las donaciones creadas por el cliente autenticado.
-    // ACTIVIDAD 5.1: el módulo del cliente conserva su autenticación;
+    // el módulo del cliente conserva su autenticación;
     // solo se comentó la del módulo administrativo.
     // Ojo: RouteRegistrar sobrescribe si se llama middleware() dos veces,
     // por eso van juntos en un solo array.
@@ -202,7 +201,7 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
 
         Route::post('/donaciones', [ClienteDonacionController::class, 'store'])->name('cliente.donaciones.store');
 
-        // Registros propios (Actividad 4.4): los pedidos (solicitudes)
+        // Registros propios los pedidos (solicitudes)
         // del cliente autenticado, con detalle y cancelación protegidos
         // por la SolicitudPolicy (propiedad de datos).
         Route::get('/mis-registros', [ClienteSolicitudController::class, 'index'])->name('cliente.registros.index');
@@ -215,13 +214,13 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
 
         Route::delete('/mis-registros/{id}', [ClienteSolicitudController::class, 'destroy'])->whereNumber('id')->name('cliente.registros.destroy');
 
-        // Operaciones propias (Actividad 5.9): apartados y reservaciones.
+        // Operaciones propias apartados y reservaciones.
         Route::get('/operaciones', [ClienteOperacionController::class, 'index'])->name('cliente.operaciones.index');
         Route::post('/operaciones', [ClienteOperacionController::class, 'store'])->name('cliente.operaciones.store');
         Route::get('/operaciones/{operacion}', [ClienteOperacionController::class, 'show'])->whereNumber('operacion')->name('cliente.operaciones.show');
         Route::delete('/operaciones/{operacion}', [ClienteOperacionController::class, 'destroy'])->whereNumber('operacion')->name('cliente.operaciones.destroy');
 
-        // Pagos (Actividad 5.10): simulación de pasarela y registro de transacciones.
+        // Pagos simulación de pasarela y registro de transacciones.
         Route::get('/pagos', [ClientePagoController::class, 'index'])->name('cliente.pagos.index');
         Route::post('/pagos', [ClientePagoController::class, 'store'])->name('cliente.pagos.store');
         Route::get('/pagos/{pago}', [ClientePagoController::class, 'show'])->whereNumber('pago')->name('cliente.pagos.show');

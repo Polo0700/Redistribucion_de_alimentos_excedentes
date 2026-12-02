@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Policies de propiedad de datos (Actividad 4.4): comparan el
+        // Policies de propiedad de datos comparan el
         // id del dueño del registro contra el usuario autenticado.
         Gate::policy(Solicitud::class, SolicitudPolicy::class);
         Gate::policy(Donacion::class, DonacionPolicy::class);

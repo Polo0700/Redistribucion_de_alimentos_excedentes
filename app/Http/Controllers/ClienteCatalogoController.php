@@ -7,7 +7,7 @@ use App\Models\Alimento;
 use Illuminate\Http\JsonResponse;
 
 /**
- * Catálogo público del cliente (Actividad 4.4).
+ * Catálogo público del cliente .
  * Consulta abierta de los alimentos disponibles: no requiere token
  * y usa AlimentoResource para la salida estandarizada.
  */

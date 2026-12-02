@@ -23,7 +23,7 @@ class ClienteSolicitudRequest extends FormRequest
             'observaciones' => ['nullable', 'string', 'max:250'],
         ];
 
-        // Compatibilidad: 5.4 enviaba un solo alimento; 5.9 envía detalles[].
+        // Compatibilidad: formato anterior enviaba un solo alimento; ahora se aceptan detalles[].
         if ($this->has('detalles')) {
             $rules['detalles'] = ['required', 'array', 'min:1'];
             $rules['detalles.*.id_alimento'] = ['required', 'integer', 'exists:alimentos,id_alimento'];

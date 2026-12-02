@@ -16,7 +16,7 @@ class AlimentoController extends Controller
     | LISTADO
     |--------------------------------------------------------------------------
     | Módulo administrativo: respuesta estandarizada con JsonResource.
-    | Módulo cliente (Actividad 4.4): conserva su estructura original.
+    | Módulo cliente conserva su estructura original.
     */
     public function index(Request $request)
     {

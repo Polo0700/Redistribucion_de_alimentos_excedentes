@@ -6,7 +6,7 @@ use App\Models\CuentaAcceso;
 use App\Models\Solicitud;
 
 /**
- * Policy de propiedad de datos (Actividad 4.4).
+ * Policy de propiedad de datos .
  *
  * Compara la identidad del usuario autenticado vía Sanctum
  * ($cuenta->id_usuario) contra el propietario del registro

@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Donaciones del cliente autenticado (Actividad 4.4).
+ * Donaciones del cliente autenticado .
  * Listado filtrado por su id_usuario en la base de datos y
  * creación con la propiedad asignada automáticamente.
  */

@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 
 /**
  * Gestión de los registros propios del cliente autenticado
- * (Actividad 4.4): las solicitudes creadas bajo su id_usuario.
+ * las solicitudes creadas bajo su id_usuario.
  *
  * La propiedad de datos se garantiza en dos capas:
  *  - scope en la consulta: where('id_usuario', $cuenta->id_usuario)
