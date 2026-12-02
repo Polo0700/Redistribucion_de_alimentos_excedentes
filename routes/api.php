@@ -220,7 +220,7 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         Route::get('/operaciones/{operacion}', [ClienteOperacionController::class, 'show'])->whereNumber('operacion')->name('cliente.operaciones.show');
         Route::delete('/operaciones/{operacion}', [ClienteOperacionController::class, 'destroy'])->whereNumber('operacion')->name('cliente.operaciones.destroy');
 
-        // Pagos simulación de pasarela y registro de transacciones.
+        // Confirmaciones y registro de transacciones.
         Route::get('/pagos', [ClientePagoController::class, 'index'])->name('cliente.pagos.index');
         Route::post('/pagos', [ClientePagoController::class, 'store'])->name('cliente.pagos.store');
         Route::get('/pagos/{pago}', [ClientePagoController::class, 'show'])->whereNumber('pago')->name('cliente.pagos.show');

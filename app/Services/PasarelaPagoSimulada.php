@@ -30,7 +30,7 @@ class PasarelaPagoSimulada
                 'aprobado' => false,
                 'estado' => 'Rechazado',
                 'referencia' => $referencia,
-                'mensaje' => 'Donación rechazada por la pasarela simulada.',
+                'mensaje' => 'Donación rechazada por la pasarela.',
             ];
         }
 
@@ -38,7 +38,7 @@ class PasarelaPagoSimulada
             'aprobado' => true,
             'estado' => 'Aprobado',
             'referencia' => $referencia,
-            'mensaje' => 'Donación simulada aprobada. Donación sin costo real (monto $'.number_format($monto, 2).').',
+            'mensaje' => 'Donación aprobada. Sin costo real (monto $'.number_format($monto, 2).').',
         ];
     }
 }
