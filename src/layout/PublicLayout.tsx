@@ -34,9 +34,12 @@ export function PublicLayout() {
    * @returns: una promesa Void que es basicamente nada asi que es como void
    */
   async function salir() {
-    await cerrarSesion();
-    limpiarTemporales();
-    navigate("/catalogo");
+    try {
+      await cerrarSesion();
+    } finally {
+      limpiarTemporales();
+      navigate("/catalogo", { replace: true });
+    }
   }
   /** Esto es lo que pinta el encabezado y pie de la pagina
    * @returns: El encabezado y pie de la pagina
