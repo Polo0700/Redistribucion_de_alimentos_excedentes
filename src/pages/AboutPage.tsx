@@ -31,7 +31,7 @@ export default function AboutPage() {
     <div>
       <PageHeader
         title="Información del programa"
-        description="5.3 · Sección informativa con datos dinámicos."
+        description="Sección informativa con datos dinámicos."
       />
 
       {loading && (

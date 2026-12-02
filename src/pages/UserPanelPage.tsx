@@ -34,7 +34,7 @@ export default function UserPanelPage() {
     <div>
       <PageHeader
         title="Panel del usuario"
-        description="5.9 · Accesos y resumen de tus operaciones privadas."
+        description="Accesos y resumen de tus operaciones privadas."
       />
 
       <div className="mb-6 rounded-xl border border-stone-200 bg-white p-5 shadow-sm">

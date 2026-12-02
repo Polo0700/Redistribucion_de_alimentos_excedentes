@@ -97,7 +97,7 @@ export default function CartPage() {
       <div>
         <PageHeader
           title="Carrito"
-          description="5.7 · Carrito temporal del visitante."
+          description="Carrito temporal del visitante."
         />
         <div className="space-y-3">
           {[1, 2].map((n) => (
@@ -113,7 +113,7 @@ export default function CartPage() {
       <div>
         <PageHeader
           title="Carrito"
-          description="5.7 · Carrito temporal del visitante."
+          description="Carrito temporal del visitante."
         />
         <StateBlock title="No se pudo cargar el carrito" description={error} />
       </div>
@@ -124,7 +124,7 @@ export default function CartPage() {
     <div>
       <PageHeader
         title="Carrito"
-        description="5.7 · Datos temporales de la visita actual (sessionStorage)."
+        description="Datos temporales de la visita actual (sessionStorage)."
         action={
           carrito.length > 0 ? (
             <button
@@ -287,7 +287,7 @@ export default function CartPage() {
               disabled={enviando}
               className="mt-4 w-full rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60"
             >
-              {enviando ? "Enviando pedido..." : "Confirmar pedido (5.9)"}
+              {enviando ? "Enviando pedido..." : "Confirmar pedido"}
             </button>
             <p className="mt-2 text-xs text-gray-500">
               Se crea un pedido por API REST con tu usuario autenticado.

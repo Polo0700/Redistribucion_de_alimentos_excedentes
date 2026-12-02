@@ -50,7 +50,7 @@ export default function CatalogPage() {
     <div>
       <PageHeader
         title="Catálogo público"
-        description="5.3 · Alimentos disponibles para consulta pública."
+        description="Alimentos disponibles para consulta pública."
       />
 
       {aviso && (

@@ -27,7 +27,7 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <PageHeader title="Iniciar sesión" description="5.4 · Acceso al área privada del cliente." />
+      <PageHeader title="Iniciar sesión" description="Acceso al área privada del cliente." />
       <form onSubmit={manejarEnvio} className="space-y-4 rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
         <div>
           <label htmlFor="correo" className="block text-sm font-medium text-gray-700">Correo</label>

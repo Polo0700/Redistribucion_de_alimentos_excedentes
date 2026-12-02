@@ -31,7 +31,7 @@ export default function App() {
           <Route path="/catalogo/:id" element={<ProductDetailPage />} />
           <Route path="/informacion" element={<AboutPage />} />
 
-          {/* 5.4 - Autenticación pública */}
+
           <Route path="/registro" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
 
@@ -44,7 +44,7 @@ export default function App() {
               path="/mis-solicitudes/:id"
               element={<RegistroDetallePage />}
             />
-            {/* 5.9 - Operaciones privadas por API */}
+
             <Route path="/mis-pedidos" element={<MyOrdersPage />} />
             <Route
               path="/mis-apartados"
@@ -58,7 +58,7 @@ export default function App() {
             <Route path="/historial-pagos" element={<PaymentHistoryPage />} />
           </Route>
 
-          {/* 5.7 - Interacciones temporales (diseño) */}
+
           <Route path="/carrito" element={<CartPage />} />
           <Route path="/favoritos" element={<WishlistPage />} />
           <Route path="/apartados" element={<ReservationsPage />} />

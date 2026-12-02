@@ -18,14 +18,14 @@ type Props = {
 const config = {
   apartado: {
     titulo: 'Mis apartados',
-    descripcion: '5.9 · Apartados propios gestionados por API REST.',
+    descripcion: 'Apartados propios gestionados por API REST.',
     fecha: 'Fecha límite',
     lugar: 'Notas de entrega',
     ok: 'Apartado registrado correctamente.',
   },
   reservacion: {
     titulo: 'Mis reservaciones',
-    descripcion: '5.9 · Reservaciones de recogida gestionadas por API REST.',
+    descripcion: 'Reservaciones de recogida gestionadas por API REST.',
     fecha: 'Fecha de recogida',
     lugar: 'Lugar de recogida',
     ok: 'Reservación registrada correctamente.',
@@ -263,7 +263,7 @@ export default function MisOperacionesPage({ tipo }: Props) {
             </div>
           )}
           <p className="mt-4 text-xs text-gray-500">
-            ¿Buscas el apartado temporal de 5.7? Está en <Link to="/apartados" className="text-emerald-700 hover:underline">/apartados</Link>.
+            También puedes ver el apartado temporal en <Link to="/apartados" className="text-emerald-700 hover:underline">/apartados</Link>.
           </p>
         </section>
       </div>

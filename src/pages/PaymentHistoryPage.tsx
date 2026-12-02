@@ -26,7 +26,7 @@ export default function PaymentHistoryPage() {
     <div>
       <PageHeader
         title="Historial de donaciones"
-        description="5.10 · Confirmaciones propias registradas por la API (simulación, donación sin costo)."
+        description="Confirmaciones propias registradas por la API (simulación, donación sin costo)."
       />
 
       {loading ? (

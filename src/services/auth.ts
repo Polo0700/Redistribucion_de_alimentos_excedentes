@@ -1,4 +1,4 @@
-// Actividad 5.4: registro, login, logout y perfil del cliente autenticado.
+// registro, login, logout y perfil del cliente autenticado.
 import { ApiError } from './errores'
 import { privateFetch, publicRequest } from './http'
 import {

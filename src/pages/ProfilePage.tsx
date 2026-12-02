@@ -43,7 +43,7 @@ export default function ProfilePage() {
 
   return (
     <div>
-      <PageHeader title="Mi perfil" description="5.4 · Datos personales del cliente autenticado." />
+      <PageHeader title="Mi perfil" description="Datos personales del cliente autenticado." />
       {loading && <p className="text-sm text-gray-500">Cargando perfil…</p>}
       {error && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {usuario && !editando && (

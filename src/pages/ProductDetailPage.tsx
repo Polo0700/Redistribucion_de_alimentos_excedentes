@@ -50,7 +50,7 @@ function ProductDetail({ id }: { id?: string }) {
     <div>
       <PageHeader
         title="Detalle de producto"
-        description={`5.3 · Detalle público del alimento${id ? ` #${id}` : ""}.`}
+        description={`Detalle público del alimento${id ? ` #${id}` : ""}.`}
         action={
           <Link
             to="/catalogo"

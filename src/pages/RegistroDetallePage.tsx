@@ -36,7 +36,7 @@ export default function RegistroDetallePage() {
 
   return (
     <div>
-      <PageHeader title="Detalle de mi solicitud" description="5.4 · Datos propios del cliente autenticado." />
+      <PageHeader title="Detalle de mi solicitud" description="Datos propios del cliente autenticado." />
       {loading && <p className="text-sm text-gray-500">Cargando solicitud…</p>}
       {error && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
       {solicitud && (

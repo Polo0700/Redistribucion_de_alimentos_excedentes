@@ -81,7 +81,7 @@ export default function MyRequestsPage() {
 
   return (
     <div>
-      <PageHeader title="Mis solicitudes" description="5.4 · Registros asociados al id del cliente autenticado." />
+      <PageHeader title="Mis solicitudes" description="Registros asociados al id del cliente autenticado." />
       {error && <p className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
 
       <div className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm">

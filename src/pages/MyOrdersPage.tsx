@@ -43,7 +43,7 @@ export default function MyOrdersPage() {
     <div>
       <PageHeader
         title="Mis pedidos"
-        description="5.9 · Pedidos propios del usuario autenticado, obtenidos por API REST."
+        description="Pedidos propios del usuario autenticado, obtenidos por API REST."
       />
 
       {aviso && (

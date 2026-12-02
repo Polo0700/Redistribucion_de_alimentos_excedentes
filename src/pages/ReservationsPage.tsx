@@ -59,7 +59,7 @@ export default function ReservationsPage() {
       <div>
         <PageHeader
           title="Apartados / Reservaciones"
-          description="5.7 · Gestión temporal."
+          description="Gestión temporal."
         />
         <div className="space-y-3">
           {[1, 2].map((n) => (
@@ -76,7 +76,7 @@ export default function ReservationsPage() {
       <div>
         <PageHeader
           title="Apartados / Reservaciones"
-          description="5.7 · Gestión temporal."
+          description="Gestión temporal."
         />
         <StateBlock title="No se pudo cargar apartados" description={error} />
       </div>
@@ -88,7 +88,7 @@ export default function ReservationsPage() {
     <div>
       <PageHeader
         title="Apartados / Reservaciones"
-        description="5.7 · Apartados temporales sin autenticación (sessionStorage)."
+        description="Apartados temporales sin autenticación (sessionStorage)."
         action={
           hayVencidos ? (
             <button

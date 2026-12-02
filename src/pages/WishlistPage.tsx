@@ -38,7 +38,7 @@ export default function WishlistPage() {
       <div>
         <PageHeader
           title="Favoritos"
-          description="5.7 · Lista de deseos del visitante."
+          description="Lista de deseos del visitante."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
@@ -54,7 +54,7 @@ export default function WishlistPage() {
       <div>
         <PageHeader
           title="Favoritos"
-          description="5.7 · Lista de deseos del visitante."
+          description="Lista de deseos del visitante."
         />
         <StateBlock title="No se pudo cargar favoritos" description={error} />
       </div>
@@ -65,7 +65,7 @@ export default function WishlistPage() {
     <div>
       <PageHeader
         title="Favoritos"
-        description="5.7 · Preferencias conservadas en localStorage."
+        description="Preferencias conservadas en localStorage."
         action={
           favoritos.length > 0 ? (
             <span className="text-sm text-gray-500">

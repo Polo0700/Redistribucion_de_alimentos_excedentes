@@ -163,7 +163,7 @@ export function PublicLayout() {
 
       <footer className="border-t border-stone-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-gray-500">
-          Proyecto cliente público · Diseño UI (5.3-5.10)
+          Proyecto cliente público · Diseño UI
         </div>
       </footer>
     </div>
