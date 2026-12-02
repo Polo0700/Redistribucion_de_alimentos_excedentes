@@ -132,3 +132,9 @@ export function fechaPorDefecto(): string {
   fecha.setDate(fecha.getDate() + 2);
   return fecha.toISOString().slice(0, 10);
 }
+
+/** Limpia carrito y apartados de la sesión actual (no toca favoritos). */
+export function limpiarTemporalesSesion(): void {
+  guardarCarrito([]);
+  guardarApartados([]);
+}

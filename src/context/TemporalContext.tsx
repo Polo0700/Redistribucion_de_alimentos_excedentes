@@ -13,6 +13,7 @@ import {
   guardarFavoritos,
   hoy,
   leerEstado,
+  limpiarTemporalesSesion,
   normalizarCantidad,
   type Apartado,
   type EstadoTemporal,
@@ -28,6 +29,7 @@ type ValorTemporal = EstadoTemporal & {
   crearApartado(id: number, cantidad: number, fechaLimite: string): void;
   cancelarApartado(id: number): void;
   limpiarVencidos(): void;
+  limpiarTemporales(): void;
   contadores: { carrito: number; favoritos: number; apartados: number };
 };
 
@@ -197,6 +199,11 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
         );
         guardarApartados(apartados);
         aplicar({ apartados });
+      },
+      /** Limpia carrito y apartados al cerrar sesión. */
+      limpiarTemporales() {
+        limpiarTemporalesSesion();
+        aplicar({ carrito: [], apartados: [] });
       },
     };
   }, [estado]);

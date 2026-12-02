@@ -24,7 +24,7 @@ const METODOS: { value: MetodoPago; label: string }[] = [
 ]
 
 function esPendientePago(estado: string): boolean {
-  return !['pagado', 'cancelado', 'expirado', 'rechazado'].includes(estado.toLowerCase())
+  return !['pagado', 'pagada', 'cancelado', 'cancelada', 'expirado', 'expirada', 'rechazado', 'rechazada'].includes(estado.toLowerCase())
 }
 
 export default function PaymentPage() {

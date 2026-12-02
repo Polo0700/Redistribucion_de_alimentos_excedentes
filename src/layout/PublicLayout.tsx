@@ -27,7 +27,7 @@ export function PublicLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const sesion = leerSesion();
-  const { contadores } = useTemporal();
+  const { contadores, limpiarTemporales } = useTemporal();
   /**
    * Esta funcion solo cierra sesion y te redirige a la pagina de catalogo
    * no hace nada mas
@@ -35,6 +35,7 @@ export function PublicLayout() {
    */
   async function salir() {
     await cerrarSesion();
+    limpiarTemporales();
     navigate("/catalogo");
   }
   /** Esto es lo que pinta el encabezado y pie de la pagina
