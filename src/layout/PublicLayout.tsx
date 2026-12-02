@@ -81,6 +81,11 @@ export function PublicLayout() {
               </NavLink>
             )}
             {sesion && (
+              <NavLink to="/historial-pagos" className={navClass}>
+                Pagos
+              </NavLink>
+            )}
+            {sesion && (
               <NavLink to="/perfil" className={navClass}>
                 Mi perfil
               </NavLink>
