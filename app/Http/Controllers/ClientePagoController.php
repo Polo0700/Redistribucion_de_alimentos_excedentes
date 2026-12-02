@@ -52,7 +52,7 @@ class ClientePagoController extends Controller
 
         if ($pagoAprobadoPrevio) {
             return response()->json([
-                'message' => 'Esta operación ya fue pagada.',
+                'message' => 'Esta operación ya fue confirmada.',
             ], 422);
         }
 
@@ -87,7 +87,7 @@ class ClientePagoController extends Controller
         $pago->load(['solicitud', 'operacion']);
 
         return response()->json([
-            'message' => $respuesta['aprobado'] ? 'Pago registrado correctamente.' : 'Pago rechazado.',
+            'message' => $respuesta['aprobado'] ? 'Donación confirmada correctamente.' : 'Donación rechazada.',
             'pago' => new PagoResource($pago),
         ], $respuesta['aprobado'] ? 201 : 422);
     }
@@ -114,10 +114,10 @@ class ClientePagoController extends Controller
                 return [null, response()->json(['message' => 'Pedido no encontrado.'], 404)];
             }
             if ($solicitud->id_usuario !== $cuenta->id_usuario) {
-                return [null, response()->json(['message' => 'No autorizado para pagar este pedido.'], 403)];
+                return [null, response()->json(['message' => 'No autorizado para confirmar este pedido.'], 403)];
             }
             if (in_array($solicitud->estado, ['cancelado', 'pagado'], true)) {
-                return [null, response()->json(['message' => 'El pedido no está pendiente de pago.'], 422)];
+                return [null, response()->json(['message' => 'El pedido no está pendiente de confirmación.'], 422)];
             }
             if ($solicitud->detalles->isEmpty()) {
                 return [null, response()->json(['message' => 'El pedido no tiene detalles.'], 422)];
@@ -131,13 +131,13 @@ class ClientePagoController extends Controller
             return [null, response()->json(['message' => 'Operación no encontrada.'], 404)];
         }
         if ($operacion->id_usuario !== $cuenta->id_usuario) {
-            return [null, response()->json(['message' => 'No autorizado para pagar esta operación.'], 403)];
+            return [null, response()->json(['message' => 'No autorizado para confirmar esta operación.'], 403)];
         }
         if ($operacion->tipo !== $datos['tipo_recurso']) {
             return [null, response()->json(['message' => 'El tipo de recurso no coincide con la operación.'], 422)];
         }
         if (in_array($operacion->estado, ['cancelado', 'pagado', 'expirado'], true)) {
-            return [null, response()->json(['message' => 'La operación no está pendiente de pago.'], 422)];
+            return [null, response()->json(['message' => 'La operación no está pendiente de confirmación.'], 422)];
         }
 
         return [$operacion, null];
