@@ -35,9 +35,8 @@ async function request(recurso: string, opciones: Opciones = {}): Promise<Respon
     throw new ApiError(null, 'Error de red al conectarse con la API')
   }
 
-  // 401 (token inválido/caducado) y 403 (datos de otro cliente):
-  // limpiar sesión y volver al login, como pide el enunciado.
-  if (privada && (respuesta.status === 401 || respuesta.status === 403)) {
+  // 401: token inválido/caducado, limpiar sesión y volver al login.
+  if (privada && respuesta.status === 401) {
     limpiarSesion()
     if (!window.location.pathname.startsWith('/login')) {
       window.location.assign('/login')
