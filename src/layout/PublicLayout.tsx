@@ -82,7 +82,7 @@ export function PublicLayout() {
             )}
             {sesion && (
               <NavLink to="/historial-pagos" className={navClass}>
-                Pagos
+                Donaciones
               </NavLink>
             )}
             {sesion && (

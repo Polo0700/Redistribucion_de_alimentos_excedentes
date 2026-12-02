@@ -106,11 +106,11 @@ export default function PaymentPage() {
 
   async function pagar() {
     if (!seleccionado) {
-      setAviso('Selecciona una operación pendiente de pago.')
+      setAviso('Selecciona una operación pendiente de confirmación.')
       return
     }
     if (!esPendientePago(seleccionado.estado)) {
-      setAviso('La operación seleccionada no está pendiente de pago.')
+      setAviso('La operación seleccionada no está pendiente de confirmación.')
       return
     }
 
@@ -126,7 +126,7 @@ export default function PaymentPage() {
         forzar_rechazo: forzarRechazo || undefined,
       })
       setPago(resultado)
-      setAviso('Pago registrado correctamente.')
+      setAviso('Donación confirmada correctamente.')
       await cargar()
     } catch (e) {
       const msg = errorMessage(e)
@@ -141,7 +141,7 @@ export default function PaymentPage() {
   return (
     <div>
       <PageHeader
-        title="Pago (simulado)"
+        title="Confirmar donación (simulada)"
         description="5.10 · Cliente → API REST → Pasarela simulada. Donación sin costo real ($0.00 MXN)."
         action={<Link to="/historial-pagos" className="text-sm text-emerald-700 hover:underline">Ver historial</Link>}
       />
@@ -156,7 +156,7 @@ export default function PaymentPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
           <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
-            <h2 className="font-semibold">Confirmar transacción</h2>
+            <h2 className="font-semibold">Confirmar donación</h2>
             <p className="mt-1 text-xs text-gray-500">
               No se cobra dinero real. El monto se registra como $0.00 MXN por donación.
             </p>
@@ -201,7 +201,7 @@ export default function PaymentPage() {
             )}
 
             <fieldset className="mt-5">
-              <legend className="text-sm font-medium text-gray-700">Método de pago</legend>
+              <legend className="text-sm font-medium text-gray-700">Método de donación</legend>
               <div className="mt-2 space-y-2">
                 {METODOS.map((m) => (
                   <label key={m.value} className="flex items-center gap-3 rounded-lg border border-stone-200 p-3 text-sm">
@@ -240,7 +240,7 @@ export default function PaymentPage() {
               disabled={enviando || !seleccionado || !esPendientePago(seleccionado?.estado ?? '')}
               className="mt-5 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60"
             >
-              {enviando ? 'Procesando...' : 'Confirmar pago simulado'}
+              {enviando ? 'Procesando...' : 'Confirmar donación simulada'}
             </button>
           </section>
 
