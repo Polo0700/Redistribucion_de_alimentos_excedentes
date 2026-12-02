@@ -142,7 +142,7 @@ export default function PaymentPage() {
     <div>
       <PageHeader
         title="Confirmar donación (simulada)"
-        description="Cliente → API REST → Pasarela simulada. Donación sin costo real ($0.00 MXN)."
+        description="Confirma una donación simulada para tu operación."
         action={<Link to="/historial-pagos" className="text-sm text-emerald-700 hover:underline">Ver historial</Link>}
       />
 

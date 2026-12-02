@@ -97,7 +97,7 @@ export default function CartPage() {
       <div>
         <PageHeader
           title="Carrito"
-          description="Carrito temporal del visitante."
+          description="Productos seleccionados para pedir."
         />
         <div className="space-y-3">
           {[1, 2].map((n) => (
@@ -113,7 +113,7 @@ export default function CartPage() {
       <div>
         <PageHeader
           title="Carrito"
-          description="Carrito temporal del visitante."
+          description="Productos seleccionados para pedir."
         />
         <StateBlock title="No se pudo cargar el carrito" description={error} />
       </div>
@@ -124,7 +124,7 @@ export default function CartPage() {
     <div>
       <PageHeader
         title="Carrito"
-        description="Datos temporales de la visita actual (sessionStorage)."
+        description="Revisa tus productos antes de confirmar."
         action={
           carrito.length > 0 ? (
             <button
@@ -148,7 +148,7 @@ export default function CartPage() {
       {carrito.length === 0 ? (
         <StateBlock
           title="Tu carrito está vacío"
-          description="Agrega alimentos desde el catálogo para preparar tu distribución."
+          description="Agrega productos desde el catálogo."
           actionLabel="Ir al catálogo"
           onAction={() => {
             window.location.href = "/catalogo";

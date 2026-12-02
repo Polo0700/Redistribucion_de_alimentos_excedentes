@@ -64,7 +64,7 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <PageHeader title="Crear cuenta" description="Registro de cliente final." />
+      <PageHeader title="Crear cuenta" description="Regístrate para continuar." />
       <form onSubmit={manejarEnvio} className="space-y-4 rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
         {campos.map((campo) => (
           <div key={campo.name}>

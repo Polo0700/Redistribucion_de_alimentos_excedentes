@@ -59,7 +59,7 @@ export default function ReservationsPage() {
       <div>
         <PageHeader
           title="Apartados / Reservaciones"
-          description="Gestión temporal."
+          description="Apartados temporales de esta visita."
         />
         <div className="space-y-3">
           {[1, 2].map((n) => (
@@ -76,7 +76,7 @@ export default function ReservationsPage() {
       <div>
         <PageHeader
           title="Apartados / Reservaciones"
-          description="Gestión temporal."
+          description="Apartados temporales de esta visita."
         />
         <StateBlock title="No se pudo cargar apartados" description={error} />
       </div>
@@ -88,7 +88,7 @@ export default function ReservationsPage() {
     <div>
       <PageHeader
         title="Apartados / Reservaciones"
-        description="Apartados temporales sin autenticación (sessionStorage)."
+        description="Guarda productos por tiempo limitado."
         action={
           hayVencidos ? (
             <button
@@ -182,7 +182,7 @@ export default function ReservationsPage() {
       {apartados.length === 0 ? (
         <StateBlock
           title="No hay apartados"
-          description="Selecciona un alimento disponible y define una cantidad y fecha límite."
+          description="Selecciona alimento, cantidad y fecha límite."
         />
       ) : (
         <div className="space-y-3">

@@ -26,7 +26,7 @@ export default function PaymentHistoryPage() {
     <div>
       <PageHeader
         title="Historial de donaciones"
-        description="Confirmaciones propias registradas por la API (simulación, donación sin costo)."
+        description="Consulta tus confirmaciones de donación."
       />
 
       {loading ? (
@@ -40,7 +40,7 @@ export default function PaymentHistoryPage() {
       ) : pagos.length === 0 ? (
         <StateBlock
           title="No hay donaciones registradas"
-          description="Cuando confirmes una donación simulada, aparecerá aquí."
+          description="Tus confirmaciones aparecerán aquí."
           actionLabel="Ir a confirmar"
           onAction={() => {
             window.location.href = '/pago'

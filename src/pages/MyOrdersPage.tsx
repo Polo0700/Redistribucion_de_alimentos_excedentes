@@ -43,7 +43,7 @@ export default function MyOrdersPage() {
     <div>
       <PageHeader
         title="Mis pedidos"
-        description="Pedidos propios del usuario autenticado, obtenidos por API REST."
+        description="Consulta y administra tus pedidos."
       />
 
       {aviso && (
@@ -61,7 +61,7 @@ export default function MyOrdersPage() {
       ) : pedidos.length === 0 ? (
         <StateBlock
           title="Aún no tienes pedidos"
-          description="Cuando confirmes un pedido desde el carrito, aparecerá aquí."
+          description="Tus pedidos confirmados aparecerán aquí."
           actionLabel="Ir al carrito"
           onAction={() => {
             window.location.href = '/carrito'
