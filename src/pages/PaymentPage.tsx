@@ -96,7 +96,7 @@ export default function PaymentPage() {
     return lista
   }, [pedidos, apartados, reservaciones])
 
-  const recursosTipo = recursos.filter((r) => r.tipo === tipo)
+  const recursosTipo = recursos.filter((r) => r.tipo === tipo && esPendientePago(r.estado))
   const seleccionado = recursos.find((r) => r.tipo === tipo && r.id === idRecurso)
 
   useEffect(() => {
@@ -184,7 +184,7 @@ export default function PaymentPage() {
                 >
                   <option value="">Selecciona...</option>
                   {recursosTipo.map((r) => (
-                    <option key={`${r.tipo}-${r.id}`} value={r.id} disabled={!esPendientePago(r.estado)}>
+                    <option key={`${r.tipo}-${r.id}`} value={r.id}>
                       {r.etiqueta} — {r.estado}
                     </option>
                   ))}
