@@ -61,8 +61,23 @@ export function PublicLayout() {
               Apartados
             </NavLink>
             {sesion && (
-              <NavLink to="/mis-solicitudes" className={navClass}>
-                Mis solicitudes
+              <NavLink to="/panel" className={navClass}>
+                Panel
+              </NavLink>
+            )}
+            {sesion && (
+              <NavLink to="/mis-pedidos" className={navClass}>
+                Mis pedidos
+              </NavLink>
+            )}
+            {sesion && (
+              <NavLink to="/mis-apartados" className={navClass}>
+                Mis apartados
+              </NavLink>
+            )}
+            {sesion && (
+              <NavLink to="/mis-reservaciones" className={navClass}>
+                Mis reservaciones
               </NavLink>
             )}
             {sesion && (

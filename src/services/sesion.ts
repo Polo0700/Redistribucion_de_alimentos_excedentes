@@ -1,6 +1,5 @@
-// Actividad 5.4: sesión del cliente final guardada en sessionStorage.
-// Se borra al cerrar la pestaña, permitiendo probar Cliente A y Cliente B
-// en ventanas independientes.
+// Sesión del cliente guardada en sessionStorage.
+// Se borra al cerrar la pestaña, útil para probar cuentas distintas.
 
 export type UsuarioSesion = {
   id: number

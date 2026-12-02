@@ -35,10 +35,13 @@ export default function MyRequestsPage() {
       .catch((e: unknown) => { if (activo) setError(errorMessage(e)) })
       .finally(() => { if (activo) setLoading(false) })
     getCatalogoPublico()
-      .then((datos) => { if (activo) setAlimentos(datos.map((a) => ({ id_alimento: a.id_alimento, nombre: a.nombre }))) })
-      .catch(() => { /* el catálogo es auxiliar; no bloquea mis registros */ })
+      .then((datos) => {
+        if (activo) setAlimentos(datos.map((a) => ({ id_alimento: a.id_alimento, nombre: a.nombre })))
+      })
+      .catch(() => {
+        if (activo) setAlimentos([])
+      })
     return () => { activo = false }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   async function crear(evento: FormEvent<HTMLFormElement>) {
@@ -52,8 +55,12 @@ export default function MyRequestsPage() {
       await crearRegistro({
         direccion_entrega: nuevo.direccion_entrega,
         observaciones: nuevo.observaciones || undefined,
-        id_alimento: Number(nuevo.id_alimento),
-        cantidad: Number(nuevo.cantidad),
+        detalles: [
+          {
+            id_alimento: Number(nuevo.id_alimento),
+            cantidad: Number(nuevo.cantidad),
+          },
+        ],
       })
       setNuevo({ direccion_entrega: '', observaciones: '', id_alimento: 0, cantidad: 1 })
       await cargar()

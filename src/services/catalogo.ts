@@ -65,14 +65,12 @@ export async function getCatalogoPublico(): Promise<CatalogoItem[]> {
   return items
 }
 
-// GET /catalogo/{id}. Un 404 se convierte en ApiError(404).
 export async function getDetalleRecurso(id: number | string): Promise<Alimento> {
   const respuesta = await publicFetch(apiUrl(`catalogo/${id}`))
   const cuerpo = await respuesta.json()
   return cuerpo.alimento as Alimento
 }
 
-// No existe endpoint /secciones: se deriva del propio catálogo (decisión 2).
 export async function getInformacionSecciones(): Promise<InformacionSecciones> {
   const items = await getCatalogoPublico()
   const categorias = [

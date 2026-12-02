@@ -18,11 +18,6 @@ import {
   type EstadoTemporal,
 } from "../services/temporal";
 
-/** Esto es un tipo que se le le da el valor de estado temporal
- * mas las funciones dentro de los llaves
- * @alias ValorTemporal
- * @type EstadoTemporal: es el tipo de estado temporal que se le da a la variable
- */
 type ValorTemporal = EstadoTemporal & {
   agregarCarrito(id: number, cantidad?: number): void;
   cambiarCantidad(id: number, cantidad: number): void;
@@ -77,8 +72,8 @@ export function TemporalProvider({ children }: { children: ReactNode }) {
       },
       /** Esta funcion agrega un elemento al carrito y si ya esta el elemento en el carrito, solo aumenta la cantidad
        *  si la cantidad es negativa o cero, lanza un error
-       * @param id
-       * @param cantidad
+       * @param id: id del alimento que se quiere agregar
+       * @param cantidad: cantidad en kg a agregar
        */
       agregarCarrito(id, cantidad = 1) {
         const cant = normalizarCantidad(cantidad);

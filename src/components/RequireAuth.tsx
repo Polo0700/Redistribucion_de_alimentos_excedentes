@@ -1,4 +1,4 @@
-// Actividad 5.4: Route Guard. Sin sesión activa, bloquea la vista privada.
+// Route Guard: si no hay sesión activa, redirige al login.
 import { Navigate, Outlet } from 'react-router-dom'
 import { leerSesion } from '../services/sesion'
 

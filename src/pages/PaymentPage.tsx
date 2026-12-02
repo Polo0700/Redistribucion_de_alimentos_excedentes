@@ -3,7 +3,10 @@ import { PageHeader } from '../components/PageHeader'
 export default function PaymentPage() {
   return (
     <div>
-      <PageHeader title="Pago" description="5.10 · Diseño UI. Flujo de pasarela/confirmación de transacción." />
+      <PageHeader
+        title="Pago"
+        description="5.10 · Preparado para pago. En 5.9 no se cobra; las donaciones son sin costo."
+      />
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <section className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
           <h2 className="font-semibold">Método de pago</h2>

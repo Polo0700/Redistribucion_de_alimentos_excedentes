@@ -179,7 +179,6 @@ export default function ReservationsPage() {
         </button>
       </form>
 
-      {/* Si no hay apartados, muestra un estado vacío con instrucciones. */}
       {apartados.length === 0 ? (
         <StateBlock
           title="No hay apartados"

@@ -1,4 +1,4 @@
-// Almacenamiento temporal de la actividad 5.7 (sin autenticación).
+// Almacenamiento temporal (carrito/favoritos/apartados).
 // Dueño único de las tres claves: nadie más escribe en storage.
 
 export type LineaCarrito = { id_alimento: number; cantidad: number };

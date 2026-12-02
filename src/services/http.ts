@@ -1,6 +1,6 @@
-// Actividad 5.4: "interceptor" HTTP para Fetch.
-// Las peticiones privadas inyectan Authorization: Bearer <token> de forma
-// automática; las públicas (login/register) nunca lo envían.
+// Capa HTTP para Fetch.
+// Las peticiones privadas inyectan Authorization: Bearer <token>.
+// Las públicas (login/register/catalogo) no envían token.
 import { apiUrl } from '../config'
 import { ApiError } from './errores'
 import { limpiarSesion, leerSesion } from './sesion'

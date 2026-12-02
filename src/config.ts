@@ -1,5 +1,4 @@
-// Configuración de conexión con la API pública del cliente (Actividad 5.3).
-// Copiado de la rama node/react y adaptado: apunta a /cliente y no usa token.
+// Configuración de conexión con la API del cliente.
 export const API_BASE = 'http://127.0.0.1:8000/api/v1/cliente'
 
 export const apiUrl = (recurso: string): string => `${API_BASE}/${recurso}`

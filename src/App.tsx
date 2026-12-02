@@ -6,6 +6,8 @@ import AboutPage from "./pages/AboutPage";
 import CartPage from "./pages/CartPage";
 import CatalogPage from "./pages/CatalogPage";
 import LoginPage from "./pages/LoginPage";
+import MisOperacionesPage from "./pages/MisOperacionesPage";
+import UserPanelPage from "./pages/UserPanelPage";
 import MyOrdersPage from "./pages/MyOrdersPage";
 import MyRequestsPage from "./pages/MyRequestsPage";
 import PaymentPage from "./pages/PaymentPage";
@@ -32,24 +34,32 @@ export default function App() {
           <Route path="/registro" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
 
-          {/* 5.4 - Área privada: Route Guard */}
+          {/* Área privada: requiere sesión activa */}
           <Route element={<RequireAuth />}>
             <Route path="/perfil" element={<ProfilePage />} />
+            <Route path="/panel" element={<UserPanelPage />} />
             <Route path="/mis-solicitudes" element={<MyRequestsPage />} />
             <Route
               path="/mis-solicitudes/:id"
               element={<RegistroDetallePage />}
             />
+            {/* 5.9 - Operaciones privadas por API */}
+            <Route path="/mis-pedidos" element={<MyOrdersPage />} />
+            <Route
+              path="/mis-apartados"
+              element={<MisOperacionesPage tipo="apartado" />}
+            />
+            <Route
+              path="/mis-reservaciones"
+              element={<MisOperacionesPage tipo="reservacion" />}
+            />
+            <Route path="/pago" element={<PaymentPage />} />
           </Route>
 
           {/* 5.7 - Interacciones temporales (diseño) */}
           <Route path="/carrito" element={<CartPage />} />
           <Route path="/favoritos" element={<WishlistPage />} />
           <Route path="/apartados" element={<ReservationsPage />} />
-
-          {/* 5.9 / 5.10 - Operaciones y pago (diseño) */}
-          <Route path="/mis-pedidos" element={<MyOrdersPage />} />
-          <Route path="/pago" element={<PaymentPage />} />
 
           <Route
             path="*"

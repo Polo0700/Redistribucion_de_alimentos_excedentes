@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   getCatalogoPublico,
   normalizarImagen,
@@ -7,6 +7,8 @@ import {
 } from "../services/catalogo";
 import { errorMessage } from "../services/errores";
 import { IMAGEN_PLACEHOLDER } from "../config";
+import { crearRegistro } from "../services/registros";
+import { leerSesion } from "../services/sesion";
 import { useTemporal } from "../context/TemporalContext";
 import { PageHeader } from "../components/PageHeader";
 import { Skeleton, StateBlock } from "../components/Skeleton";
@@ -16,12 +18,16 @@ import { Skeleton, StateBlock } from "../components/Skeleton";
  * @returns la pagina de carrito de compras con sus elementos y funciones basicas
  */
 export default function CartPage() {
+  const navigate = useNavigate();
   const { carrito, cambiarCantidad, quitarCarrito, vaciarCarrito } =
     useTemporal();
   const [items, setItems] = useState<CatalogoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [direccion, setDireccion] = useState("");
+  const [observaciones, setObservaciones] = useState("");
+  const [enviando, setEnviando] = useState(false);
   // useEffect se ejecuta después del primer render; con [] corre una sola vez
   // y carga el catálogo desde la API.
   useEffect(() => {
@@ -31,7 +37,7 @@ export default function CartPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Hidratación: el storage solo guarda IDs; nombre, imagen y categoría vienen de la API.
+  // El storage solo guarda IDs; nombre, imagen y categoría se completan con la API.
   const porId = useMemo(
     () => new Map(items.map((item) => [item.id_alimento, item])),
     [items],
@@ -49,6 +55,40 @@ export default function CartPage() {
       setAviso(null);
     } catch (e) {
       setAviso(e instanceof Error ? e.message : "Cantidad inválida");
+    }
+  }
+
+  async function confirmarPedido() {
+    if (!leerSesion()) {
+      navigate("/login", { replace: true });
+      return;
+    }
+    if (carrito.length === 0) {
+      setAviso("Tu carrito está vacío.");
+      return;
+    }
+    if (!direccion.trim()) {
+      setAviso("La dirección de entrega es obligatoria.");
+      return;
+    }
+
+    setEnviando(true);
+    setAviso(null);
+    try {
+      await crearRegistro({
+        direccion_entrega: direccion.trim(),
+        observaciones: observaciones.trim() || undefined,
+        detalles: carrito.map((linea) => ({
+          id_alimento: linea.id_alimento,
+          cantidad: linea.cantidad,
+        })),
+      });
+      vaciarCarrito();
+      navigate("/mis-pedidos");
+    } catch (e) {
+      setAviso(errorMessage(e));
+    } finally {
+      setEnviando(false);
     }
   }
   // Mientras carga, muestra esqueletos.
@@ -220,15 +260,37 @@ export default function CartPage() {
                 </dd>
               </div>
             </dl>
+            <div className="mt-4 space-y-3 text-sm">
+              <label className="block">
+                <span className="text-gray-700">Dirección de entrega</span>
+                <input
+                  value={direccion}
+                  onChange={(e) => setDireccion(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+                  placeholder="Calle, número, colonia..."
+                />
+              </label>
+              <label className="block">
+                <span className="text-gray-700">Observaciones (opcional)</span>
+                <textarea
+                  value={observaciones}
+                  onChange={(e) => setObservaciones(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+                  rows={2}
+                />
+              </label>
+            </div>
+
             <button
               type="button"
-              className="mt-4 w-full cursor-not-allowed rounded-lg bg-stone-300 px-4 py-2 text-sm font-medium text-white"
-              title="Disponible en la actividad 5.9"
+              onClick={confirmarPedido}
+              disabled={enviando}
+              className="mt-4 w-full rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60"
             >
-              Continuar (5.9)
+              {enviando ? "Enviando pedido..." : "Confirmar pedido (5.9)"}
             </button>
             <p className="mt-2 text-xs text-gray-500">
-              El pedido definitivo se creará en la actividad 5.9.
+              Se crea un pedido por API REST con tu usuario autenticado.
             </p>
             <Link
               to="/catalogo"

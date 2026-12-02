@@ -1,4 +1,4 @@
-// Copiado de node/react. En 5.4 se agrega `campos` para los 422 de validación.
+// Errores de la API: ApiError incluye status y campos de validación (422).
 export class ApiError extends Error {
   status: number | null
   campos?: Record<string, string[]>
