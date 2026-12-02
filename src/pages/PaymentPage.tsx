@@ -16,11 +16,11 @@ type Recurso = {
 }
 
 const METODOS: { value: MetodoPago; label: string }[] = [
-  { value: 'tarjeta', label: 'Tarjeta (simulada)' },
+  { value: 'tarjeta', label: 'Tarjeta' },
   { value: 'transferencia', label: 'Transferencia / referencia' },
-  { value: 'paypal', label: 'PayPal (simulado)' },
-  { value: 'stripe', label: 'Stripe (simulado)' },
-  { value: 'mercado_pago', label: 'Mercado Pago (simulado)' },
+  { value: 'paypal', label: 'PayPal' },
+  { value: 'stripe', label: 'Stripe' },
+  { value: 'mercado_pago', label: 'Mercado Pago' },
 ]
 
 function esPendientePago(estado: string): boolean {
@@ -141,8 +141,8 @@ export default function PaymentPage() {
   return (
     <div>
       <PageHeader
-        title="Confirmar donación (simulada)"
-        description="Confirma una donación simulada para tu operación."
+        title="Confirmar donación"
+        description="Confirma la donación de tu operación."
         action={<Link to="/historial-pagos" className="text-sm text-emerald-700 hover:underline">Ver historial</Link>}
       />
 
@@ -240,7 +240,7 @@ export default function PaymentPage() {
               disabled={enviando || !seleccionado || !esPendientePago(seleccionado?.estado ?? '')}
               className="mt-5 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60"
             >
-              {enviando ? 'Procesando...' : 'Confirmar donación simulada'}
+              {enviando ? 'Procesando...' : 'Confirmar donación'}
             </button>
           </section>
 
