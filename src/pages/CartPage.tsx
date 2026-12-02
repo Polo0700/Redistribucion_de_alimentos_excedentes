@@ -290,7 +290,7 @@ export default function CartPage() {
               {enviando ? "Enviando pedido..." : "Confirmar pedido"}
             </button>
             <p className="mt-2 text-xs text-gray-500">
-              Se crea un pedido por API REST con tu usuario autenticado.
+              Confirma tu pedido para continuar.
             </p>
             <Link
               to="/catalogo"
