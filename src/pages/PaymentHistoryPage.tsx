@@ -53,7 +53,7 @@ export default function PaymentHistoryPage() {
               <tr>
                 <th className="px-4 py-3">Recurso</th>
                 <th className="px-4 py-3">Fecha/Hora</th>
-                <th className="px-4 py-3">Método</th>
+                <th className="px-4 py-3">Método donación</th>
                 <th className="px-4 py-3">Transacción</th>
                 <th className="px-4 py-3">Monto</th>
                 <th className="px-4 py-3">Estado</th>
