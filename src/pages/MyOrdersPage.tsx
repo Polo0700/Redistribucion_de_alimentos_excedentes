@@ -121,7 +121,7 @@ export default function MyOrdersPage() {
                 >
                   Ver detalle
                 </Link>
-                {p.estado !== 'cancelado' && (
+                {!['cancelado', 'cancelada'].includes(p.estado) && (
                   <button
                     type="button"
                     onClick={() => onCancelar(p.id_solicitud)}
