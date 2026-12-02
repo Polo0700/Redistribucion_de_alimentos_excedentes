@@ -3,8 +3,10 @@
 namespace App\Providers;
 
 use App\Models\Donacion;
+use App\Models\Operacion;
 use App\Models\Solicitud;
 use App\Policies\DonacionPolicy;
+use App\Policies\OperacionPolicy;
 use App\Policies\SolicitudPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -28,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
         // id del dueño del registro contra el usuario autenticado.
         Gate::policy(Solicitud::class, SolicitudPolicy::class);
         Gate::policy(Donacion::class, DonacionPolicy::class);
+        Gate::policy(Operacion::class, OperacionPolicy::class);
 
         // Gate de apoyo: define la regla global de gestionar registros
         // propios (usada como alternativa a las Policy por método).

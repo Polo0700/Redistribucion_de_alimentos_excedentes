@@ -59,11 +59,18 @@ class ClienteSolicitudController extends Controller
             'estado' => 'pendiente',
         ]);
 
-        $solicitud->detalles()->create([
+        $detalles = $validado['detalles'] ?? [[
             'id_alimento' => $validado['id_alimento'],
             'cantidad' => $validado['cantidad'],
-            'estado' => 'pendiente',
-        ]);
+        ]];
+
+        foreach ($detalles as $detalle) {
+            $solicitud->detalles()->create([
+                'id_alimento' => $detalle['id_alimento'],
+                'cantidad' => $detalle['cantidad'],
+                'estado' => 'pendiente',
+            ]);
+        }
 
         return response()->json([
             'message' => 'Solicitud registrada correctamente.',

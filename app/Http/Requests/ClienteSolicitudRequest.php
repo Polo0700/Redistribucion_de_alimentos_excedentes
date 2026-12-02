@@ -18,18 +18,31 @@ class ClienteSolicitudRequest extends FormRequest
 
     public function rules(): array
     {
-        return [
+        $rules = [
             'direccion_entrega' => ['required', 'string', 'max:200'],
             'observaciones' => ['nullable', 'string', 'max:250'],
-            'id_alimento' => ['required', 'integer', 'exists:alimentos,id_alimento'],
-            'cantidad' => ['required', 'numeric', 'min:0.01', 'max:99999999'],
         ];
+
+        // Compatibilidad: 5.4 enviaba un solo alimento; 5.9 envía detalles[].
+        if ($this->has('detalles')) {
+            $rules['detalles'] = ['required', 'array', 'min:1'];
+            $rules['detalles.*.id_alimento'] = ['required', 'integer', 'exists:alimentos,id_alimento'];
+            $rules['detalles.*.cantidad'] = ['required', 'numeric', 'min:0.01', 'max:99999999'];
+        } else {
+            $rules['id_alimento'] = ['required', 'integer', 'exists:alimentos,id_alimento'];
+            $rules['cantidad'] = ['required', 'numeric', 'min:0.01', 'max:99999999'];
+        }
+
+        return $rules;
     }
 
     public function messages(): array
     {
         return [
             'cantidad.min' => 'La cantidad debe ser un monto positivo.',
+            'detalles.required' => 'Debes incluir al menos un producto en el pedido.',
+            'detalles.min' => 'Debes incluir al menos un producto en el pedido.',
+            'detalles.*.cantidad.min' => 'La cantidad debe ser un monto positivo.',
         ];
     }
 }

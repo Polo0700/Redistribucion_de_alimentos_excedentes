@@ -16,6 +16,9 @@ class SolicitudResource extends JsonResource
             'estado' => $this->estado,
             'direccion_entrega' => $this->direccion_entrega,
             'observaciones' => $this->observaciones,
+            'total' => 0,
+            'moneda' => 'MXN',
+            'tipo_costo' => 'donacion',
             'usuario' => $this->whenLoaded('usuario', fn () => new UsuarioResource($this->usuario)),
             'detalles' => DetalleSolicitudResource::collection($this->whenLoaded('detalles')),
         ];

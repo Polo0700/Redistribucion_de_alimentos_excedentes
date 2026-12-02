@@ -15,6 +15,7 @@ use App\Http\Controllers\AuthClienteController;
 use App\Http\Controllers\ClienteCatalogoController;
 use App\Http\Controllers\ClienteDonacionController;
 use App\Http\Controllers\ClienteSolicitudController;
+use App\Http\Controllers\ClienteOperacionController;
 use App\Http\Middleware\EnsureEsAdmin;
 use App\Http\Middleware\EnsureEsCliente;
 use Illuminate\Support\Facades\Route;
@@ -176,7 +177,11 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     // ---------------- Módulo del cliente (/api/v1/cliente) ----------------
     // Los "registros propios" de la Actividad 4.4 son las solicitudes
     // y las donaciones creadas por el cliente autenticado.
-    Route::prefix('cliente')->middleware(EnsureEsCliente::class)->group(function () {
+    // ACTIVIDAD 5.1: el módulo del cliente conserva su autenticación;
+    // solo se comentó la del módulo administrativo.
+    // Ojo: RouteRegistrar sobrescribe si se llama middleware() dos veces,
+    // por eso van juntos en un solo array.
+    Route::prefix('cliente')->middleware(['auth:sanctum', EnsureEsCliente::class])->group(function () {
 
         Route::post('/logout', [AuthClienteController::class, 'out'])->name('cliente.logout');
 
@@ -208,6 +213,12 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         Route::put('/mis-registros/{id}', [ClienteSolicitudController::class, 'update'])->whereNumber('id')->name('cliente.registros.update');
 
         Route::delete('/mis-registros/{id}', [ClienteSolicitudController::class, 'destroy'])->whereNumber('id')->name('cliente.registros.destroy');
+
+        // Operaciones propias (Actividad 5.9): apartados y reservaciones.
+        Route::get('/operaciones', [ClienteOperacionController::class, 'index'])->name('cliente.operaciones.index');
+        Route::post('/operaciones', [ClienteOperacionController::class, 'store'])->name('cliente.operaciones.store');
+        Route::get('/operaciones/{operacion}', [ClienteOperacionController::class, 'show'])->whereNumber('operacion')->name('cliente.operaciones.show');
+        Route::delete('/operaciones/{operacion}', [ClienteOperacionController::class, 'destroy'])->whereNumber('operacion')->name('cliente.operaciones.destroy');
 
     });
 });
