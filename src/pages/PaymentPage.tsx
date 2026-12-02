@@ -259,7 +259,7 @@ export default function PaymentPage() {
               </dl>
             ) : (
               <p className="mt-3 text-sm text-gray-500">
-                Selecciona una operación, elige método y confirma. La API registrará la transacción y actualizará el estado si es aprobada.
+                Aquí verás el resultado de la confirmación.
               </p>
             )}
           </aside>
