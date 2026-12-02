@@ -16,6 +16,7 @@ use App\Http\Controllers\ClienteCatalogoController;
 use App\Http\Controllers\ClienteDonacionController;
 use App\Http\Controllers\ClienteSolicitudController;
 use App\Http\Controllers\ClienteOperacionController;
+use App\Http\Controllers\ClientePagoController;
 use App\Http\Middleware\EnsureEsAdmin;
 use App\Http\Middleware\EnsureEsCliente;
 use Illuminate\Support\Facades\Route;
@@ -219,6 +220,11 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         Route::post('/operaciones', [ClienteOperacionController::class, 'store'])->name('cliente.operaciones.store');
         Route::get('/operaciones/{operacion}', [ClienteOperacionController::class, 'show'])->whereNumber('operacion')->name('cliente.operaciones.show');
         Route::delete('/operaciones/{operacion}', [ClienteOperacionController::class, 'destroy'])->whereNumber('operacion')->name('cliente.operaciones.destroy');
+
+        // Pagos (Actividad 5.10): simulación de pasarela y registro de transacciones.
+        Route::get('/pagos', [ClientePagoController::class, 'index'])->name('cliente.pagos.index');
+        Route::post('/pagos', [ClientePagoController::class, 'store'])->name('cliente.pagos.store');
+        Route::get('/pagos/{pago}', [ClientePagoController::class, 'show'])->whereNumber('pago')->name('cliente.pagos.show');
 
     });
 });
