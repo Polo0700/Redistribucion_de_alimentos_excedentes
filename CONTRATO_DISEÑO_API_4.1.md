@@ -69,13 +69,121 @@ Prefijo real: Laravel agrega `/api` desde `bootstrap/app.php`; el prefijo `v1` s
 | POST | `/api/v1/alimentos/{id}/imagen` | Asociar o reemplazar imagen | Mover a `/api/v1/admin/alimentos/{id}/imagen` |
 | DELETE | `/api/v1/alimentos/{id}/imagen` | Retirar imagen | Mover a `/api/v1/admin/alimentos/{id}/imagen` |
 
-### 1.4 Regla de separación de áreas
+### 1.4 Recurso Solicitudes
+
+**Controlador:** `App\Http\Controllers\Api\V1\SolicitudController` (a crear en la 4.1)  
+**Modelo:** `App\Models\Solicitud`  
+**Tabla:** `solicitudes`  
+**Clave primaria:** `id_solicitud`
+
+Una solicitud es el pedido que hace un usuario sobre uno o varios alimentos. Se compone de un
+encabezado (`solicitudes`) y un detalle por alimento (`detalle_solicitud`).
+
+| Campo | Tipo | Regla |
+| --- | --- | --- |
+| `id_usuario` | entero | Obligatorio, `exists:usuarios,id` |
+| `direccion_entrega` | string(200) | Obligatorio |
+| `observaciones` | string(250) | Opcional |
+| `fecha_solicitud` | fecha y hora | Obligatorio en la 4.1; en el área cliente se genera con `now()` |
+| `estado` | string(30) | Obligatorio; por defecto `pendiente` |
+| `detalles[]` | arreglo | Al menos un elemento |
+| `detalles[].id_alimento` | entero | Obligatorio, `exists:alimentos,id_alimento` |
+| `detalles[].cantidad` | decimal(10,2) | Obligatorio, mayor que 0 |
+
+**Relaciones:** `usuario` (belongsTo `Usuario`), `detalles` (hasMany `DetalleSolicitud`),
+`entrega` (hasOne `Entrega`).
+
+| Método | Endpoint (4.1) | Operación | Acceso |
+| --- | --- | --- | --- |
+| GET | `/api/v1/admin/solicitudes` | Listar todas las solicitudes | `auth:sanctum` + admin |
+| GET | `/api/v1/admin/solicitudes/{id}` | Consultar solicitud con su detalle | `auth:sanctum` + admin |
+| POST | `/api/v1/admin/solicitudes` | Crear solicitud con detalle | `auth:sanctum` + admin |
+| PUT | `/api/v1/admin/solicitudes/{id}` | Reemplazar solicitud | `auth:sanctum` + admin |
+| PATCH | `/api/v1/admin/solicitudes/{id}` | Actualizar parcialmente | `auth:sanctum` + admin |
+| DELETE | `/api/v1/admin/solicitudes/{id}` | Borrado lógico | `auth:sanctum` + admin |
+| GET | `/api/v1/admin/solicitudes/eliminados` | Consultar papelera | `auth:sanctum` + admin |
+| PATCH | `/api/v1/admin/solicitudes/{id}/restore` | Restaurar registro | `auth:sanctum` + admin |
+| DELETE | `/api/v1/admin/solicitudes/{id}/force` | Borrado físico | `auth:sanctum` + admin |
+| GET | `/api/v1/cliente/mis-registros` | Listar solo las del usuario autenticado | `auth:sanctum` + cliente |
+| GET | `/api/v1/cliente/mis-registros/{id}` | Consultar solo si es propia | `auth:sanctum` + cliente + Policy |
+| POST | `/api/v1/cliente/mis-registros` | Crear con `id_usuario` tomado del token | `auth:sanctum` + cliente |
+| PUT/PATCH | `/api/v1/cliente/mis-registros/{id}` | Actualizar solo si es propia | `auth:sanctum` + cliente + Policy |
+| DELETE | `/api/v1/cliente/mis-registros/{id}` | Cancelar solo si es propia y cancelable | `auth:sanctum` + cliente + Policy |
+
+> El nombre `mis-registros` es el que quedó implementado en la 4.4. Este contrato lo había
+> propuesto como `/api/v1/cliente/solicitudes`; se documenta el nombre vigente.
+
+### 1.5 Recurso Donaciones
+
+**Controlador:** `App\Http\Controllers\Api\V1\DonacionController` (a crear en la 4.1)  
+**Modelo:** `App\Models\Donacion`  
+**Tabla:** `donaciones`  
+**Clave primaria:** `id_donacion`
+
+Una donación registra el alimento que un usuario ofrece, con un encabezado (`donaciones`) y un
+detalle por alimento (`detalle_donacion`).
+
+| Campo | Tipo | Regla |
+| --- | --- | --- |
+| `id_usuario` | entero | Obligatorio, `exists:usuarios,id` |
+| `fecha_donacion` | fecha y hora | Obligatorio |
+| `fecha_limite` | fecha | Obligatorio, posterior a `fecha_donacion` |
+| `ubicacion` | string(200) | Obligatorio |
+| `estado` | string(30) | Obligatorio |
+| `observaciones` | string(250) | Obligatorio al crear |
+| `detalles[]` | arreglo | Al menos un elemento |
+| `detalles[].id_alimento` | entero | Obligatorio, `exists:alimentos,id_alimento` |
+| `detalles[].cantidad` | decimal(10,2) | Obligatorio, mayor que 0 |
+| `detalles[].observaciones` | string(200) | Opcional |
+
+**Relaciones:** `usuario` (belongsTo `Usuario`), `detalles` (hasMany `DetalleDonacion`).
+
+| Método | Endpoint (4.1) | Operación | Acceso |
+| --- | --- | --- | --- |
+| GET | `/api/v1/admin/donaciones` | Listar todas las donaciones | `auth:sanctum` + admin |
+| GET | `/api/v1/admin/donaciones/{id}` | Consultar donación con su detalle | `auth:sanctum` + admin |
+| POST | `/api/v1/admin/donaciones` | Crear donación con detalle | `auth:sanctum` + admin |
+| PUT | `/api/v1/admin/donaciones/{id}` | Reemplazar donación | `auth:sanctum` + admin |
+| PATCH | `/api/v1/admin/donaciones/{id}` | Actualizar parcialmente | `auth:sanctum` + admin |
+| DELETE | `/api/v1/admin/donaciones/{id}` | Borrado lógico | `auth:sanctum` + admin |
+| GET | `/api/v1/admin/donaciones/eliminados` | Consultar papelera | `auth:sanctum` + admin |
+| PATCH | `/api/v1/admin/donaciones/{id}/restore` | Restaurar registro | `auth:sanctum` + admin |
+| DELETE | `/api/v1/admin/donaciones/{id}/force` | Borrado físico | `auth:sanctum` + admin |
+| GET | `/api/v1/cliente/donaciones` | Listar solo las del usuario autenticado | `auth:sanctum` + cliente |
+| POST | `/api/v1/cliente/donaciones` | Crear con `id_usuario` tomado del token | `auth:sanctum` + cliente |
+
+### 1.6 Regla de separación de áreas
 
 - El catálogo de solo lectura puede quedar público: `GET /api/v1/categorias` y `GET /api/v1/alimentos`.
 - Las operaciones de escritura deben vivir bajo `/api/v1/admin/...`.
 - Los recursos privados del cliente deben vivir bajo `/api/v1/cliente/...`.
 - El prefijo `admin` o `cliente` **no protege por sí solo**: la protección real la aplica el middleware.
 - No deben quedar dos rutas públicas de escritura apuntando a los mismos controladores.
+
+### 1.7 Resumen de entidades y cobertura
+
+Tabla de control: qué entidad existe, cómo se identifica y en qué área se expone.
+
+| Entidad | Tabla | PK | Administración (`/api/v1/admin/...`) | Cliente (`/api/v1/cliente/...`) | Público |
+| --- | --- | --- | --- | --- | --- |
+| Roles | `roles` | `id` | CRUD + papelera | — | — |
+| Administradores | `administradores` | `id` | CRUD + papelera | — | — |
+| Usuarios | `usuarios` | `id` | CRUD + papelera + cambio de estado | — | — |
+| Cuentas de acceso | `cuentas_acceso` | `id_cuenta` | CRUD + papelera | — | — |
+| Categorías | `categorias_alimento` | `id_categoria` | CRUD + papelera | — | Listar y consultar |
+| Alimentos | `alimentos` | `id_alimento` | CRUD + papelera + imagen | Catálogo de solo lectura | Listar y consultar |
+| Solicitudes | `solicitudes` | `id_solicitud` | CRUD + papelera | `mis-registros` | — |
+| Donaciones | `donaciones` | `id_donacion` | CRUD + papelera | Propias | — |
+| Entregas | `entregas` | `id_entrega` | CRUD + papelera | — | — |
+| Acciones importantes | `acciones_importantes` | `id_accion` | CRUD + papelera | — | — |
+
+Notas:
+
+- `detalle_solicitud` y `detalle_donacion` no llevan endpoints propios: viajan dentro del cuerpo
+  del recurso padre como `detalles[]` y se devuelven anidados en `show`.
+- `carritos`, `carrito_detalle`, `listas_deseos` y `deseos_detalle` pertenecen a la actividad 5.7
+  y se resuelven del lado del navegador; no forman parte de la API administrativa.
+- Toda operación de escritura debe repetir la validación y el formato JSON estándar de la sección 2.
 
 ---
 
@@ -166,7 +274,9 @@ app/Http/Controllers/
 │   ├── ...controladores de la entrega anterior (no modificar)
 │   └── V1/
 │       ├── CategoriaController.php
-│       └── AlimentoController.php
+│       ├── AlimentoController.php
+│       ├── SolicitudController.php
+│       └── DonacionController.php
 └── ...controladores web existentes
 ```
 
@@ -396,9 +506,9 @@ Route::prefix('v1')->group(function () {
         Route::post('/logout', [ClienteAuthController::class, 'logout']);
         Route::get('/perfil', [ClienteAuthController::class, 'perfil']);
 
-        Route::get('/solicitudes', [SolicitudClienteController::class, 'index']);
-        Route::post('/solicitudes', [SolicitudClienteController::class, 'store']);
-        Route::get('/solicitudes/{id}', [SolicitudClienteController::class, 'show'])->whereNumber('id');
+        Route::get('/mis-registros', [ClienteSolicitudController::class, 'index']);
+        Route::post('/mis-registros', [ClienteSolicitudController::class, 'store']);
+        Route::get('/mis-registros/{id}', [ClienteSolicitudController::class, 'show'])->whereNumber('id');
     });
 });
 ```
@@ -420,7 +530,7 @@ Reglas de esta reorganización:
 3. `POST /admin/login` y `POST /cliente/login` quedan fuera de `auth:sanctum`.
 4. `logout` y `perfil` quedan dentro del grupo protegido.
 5. Toda ruta nueva de escritura debe declararse dentro del grupo correcto.
-6. Las rutas de `SolicitudClienteController` son un ejemplo de recurso futuro del cliente; si ese controlador no existe todavía, se omiten hasta implementarlo.
+6. Las rutas de `ClienteSolicitudController` (`/cliente/mis-registros`) son el recurso de datos propios del cliente; si ese controlador no existe todavía, se implementa en la 4.4.
 
 ### 4.4 Endpoints de autenticación que debe construir el compañero
 
@@ -626,6 +736,9 @@ Todas las pruebas deben ejecutarse sin sesiones web y enviando `Accept: applicat
 - [ ] `POST /api/v1/cliente/login` funcionando con token y ability `cliente`.
 - [ ] `POST /api/v1/admin/logout` y `POST /api/v1/cliente/logout` revocan el token actual.
 - [ ] `GET /api/v1/admin/perfil` y `GET /api/v1/cliente/perfil` devuelven la identidad autenticada.
+- [ ] `SolicitudController` y `DonacionController` de la API v1 creados, con CRUD y detalle (`detalles[]`).
+- [ ] Catálogo de al menos tres recursos documentado: categorías, alimentos, solicitudes y donaciones.
+- [ ] Tabla resumen de entidades revisada contra el esquema real (sección 1.7).
 - [ ] Rutas de escritura movidas a `/api/v1/admin/...` y protegidas.
 - [ ] Rutas de cliente bajo `/api/v1/cliente/...` y protegidas.
 - [ ] Catálogo público limitado a lectura.
@@ -648,6 +761,8 @@ Todas las pruebas deben ejecutarse sin sesiones web y enviando `Accept: applicat
 | `app/Http/Controllers/Api/V1/Auth/ClienteAuthController.php` | Crear |
 | `app/Http/Controllers/Api/V1/CategoriaController.php` | Reutilizar; no duplicar |
 | `app/Http/Controllers/Api/V1/AlimentoController.php` | Reutilizar; no duplicar |
+| `app/Http/Controllers/Api/V1/SolicitudController.php` | Crear; CRUD con detalle `detalles[]` |
+| `app/Http/Controllers/Api/V1/DonacionController.php` | Crear; CRUD con detalle `detalles[]` |
 | `config/auth.php` | Sin cambios para tokens Bearer; solo revisar el guard de sesión existente |
 | `config/sanctum.php` | Sin cambios si se usan tokens Bearer |
 | `postman/collections/` | Agregar requests de login, logout, perfil y pruebas 401/403 |
