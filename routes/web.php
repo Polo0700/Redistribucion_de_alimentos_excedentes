@@ -8,7 +8,3 @@ Route::get('/', function () {
         'message' => 'API Redistribución de Alimentos Excedentes. Usa POST /api/v1/admin/login para autenticarte.',
     ]);
 });
-
-Route::view('/cliente', 'cliente.login')->name('cliente.login.view');
-
-Route::view('/cliente/panel', 'cliente.panel')->name('cliente.panel');

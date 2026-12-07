@@ -175,7 +175,7 @@ class ClientePropiedadDatosTest extends TestCase
 
         $this->deleteJson('/api/v1/cliente/mis-registros/1')->assertStatus(401);
 
-        $this->getJson('/api/v1/cliente/solicitudes')->assertStatus(401);
+        $this->getJson('/api/v1/cliente/mis-registros')->assertStatus(401);
 
         $this->getJson('/api/v1/cliente/donaciones')->assertStatus(401);
 
