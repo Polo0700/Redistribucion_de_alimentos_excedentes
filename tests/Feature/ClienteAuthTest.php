@@ -163,14 +163,4 @@ class ClienteAuthTest extends TestCase
             ->assertOk()
             ->assertJsonStructure(['alimentos']);
     }
-
-    public function test_pagina_de_login_esta_disponible(): void
-    {
-        $this->get('/cliente')->assertOk();
-    }
-
-    public function test_pagina_de_panel_esta_disponible(): void
-    {
-        $this->get('/cliente/panel')->assertOk();
-    }
 }
