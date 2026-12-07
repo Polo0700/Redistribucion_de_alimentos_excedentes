@@ -188,10 +188,6 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
 
         Route::get('/alimentos/{id}', [AlimentoController::class, 'show'])->whereNumber('id')->name('cliente.alimentos.show');
 
-        Route::get('/solicitudes', [ClienteSolicitudController::class, 'index'])->name('cliente.solicitudes.index');
-
-        Route::post('/solicitudes', [ClienteSolicitudController::class, 'store'])->name('cliente.solicitudes.store');
-
         Route::get('/donaciones', [ClienteDonacionController::class, 'index'])->name('cliente.donaciones.index');
 
         Route::post('/donaciones', [ClienteDonacionController::class, 'store'])->name('cliente.donaciones.store');

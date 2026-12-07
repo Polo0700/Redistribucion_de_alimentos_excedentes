@@ -23,14 +23,17 @@ la actividad completa.
 
 | # | Commit | Contenido |
 | --- | --- | --- |
-| 1 | `6d3cb2b` | Grupo único `auth:sanctum` con logins públicos en `routes/api.php` |
-| 2 | `20d7c26` | Registro de clientes con rol automático y token Sanctum |
-| 3 | `4bc6a30` | Policies de propiedad de datos para solicitudes y donaciones |
-| 4 | `693a6dc` | FormRequests y Resources de datos propios del cliente |
-| 5 | `629aa14` | Endpoints de registros propios, catálogo público y Resources |
-| 6 | `8be477c` | Pruebas automáticas de auth y propiedad de datos |
-| 7 | `407c36e` | Carpeta Postman `Cliente` con los escenarios manuales (401/403/422) |
+| 1 | `338572b` | Grupo único `auth:sanctum` con logins públicos en `routes/api.php` |
+| 2 | `ab8fdab` | Registro de clientes con rol automático y token Sanctum |
+| 3 | `8846a6f` | Policies de propiedad de datos para solicitudes y donaciones |
+| 4 | `1955fea` | FormRequests y Resources de datos propios del cliente |
+| 5 | `d5b8006` | Endpoints de registros propios, catálogo público y Resources |
+| 6 | `ee718b8` | Pruebas automáticas de auth y propiedad de datos |
+| 7 | `3fc5e5f` | Carpeta Postman `Cliente` con los escenarios manuales (401/403/422) |
 | 8 | `c6c9db3` | Endpoint `PUT /mis-registros/{id}` con Policy `update` + 2 pruebas + 2 requests Postman |
+
+> Los SHAs corresponden al historial real de la rama (verificados con `git log`).
+> Al reescribirse el historial en su momento, la tabla anterior citaba commits que ya no existían.
 
 ---
 

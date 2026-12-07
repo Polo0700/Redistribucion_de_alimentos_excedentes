@@ -71,7 +71,7 @@ class ClientePedidosTest extends TestCase
         $idAlimento = $this->crearAlimento();
 
         $this->withToken($this->tokenDe($cuenta))
-            ->postJson('/api/v1/cliente/solicitudes', [
+            ->postJson('/api/v1/cliente/mis-registros', [
                 'direccion_entrega' => 'Calle entrega 10',
                 'observaciones' => 'Llamar antes',
                 'id_alimento' => $idAlimento,
@@ -94,7 +94,7 @@ class ClientePedidosTest extends TestCase
         $idAlimento = $this->crearAlimento();
 
         $this->withToken($this->tokenDe($cuenta))
-            ->postJson('/api/v1/cliente/solicitudes', [
+            ->postJson('/api/v1/cliente/mis-registros', [
                 'direccion_entrega' => 'Calle entrega 20',
                 'id_alimento' => $idAlimento,
                 'cantidad' => 1,
@@ -117,7 +117,7 @@ class ClientePedidosTest extends TestCase
         $cuenta = $this->crearCliente('invalida@test.com');
 
         $this->withToken($this->tokenDe($cuenta))
-            ->postJson('/api/v1/cliente/solicitudes', [])
+            ->postJson('/api/v1/cliente/mis-registros', [])
             ->assertStatus(422)
             ->assertJsonValidationErrors(['direccion_entrega', 'id_alimento', 'cantidad']);
     }
@@ -129,7 +129,7 @@ class ClientePedidosTest extends TestCase
         $idAlimento = $this->crearAlimento();
 
         $this->withToken($this->tokenDe($otro))
-            ->postJson('/api/v1/cliente/solicitudes', [
+            ->postJson('/api/v1/cliente/mis-registros', [
                 'direccion_entrega' => 'Direccion ajena',
                 'id_alimento' => $idAlimento,
                 'cantidad' => 1,
@@ -138,7 +138,7 @@ class ClientePedidosTest extends TestCase
         $this->app['auth']->forgetGuards();
 
         $respuesta = $this->withToken($this->tokenDe($cuenta))
-            ->getJson('/api/v1/cliente/solicitudes')
+            ->getJson('/api/v1/cliente/mis-registros')
             ->assertOk();
 
         $ids = collect($respuesta->json('solicitudes.data'))->pluck('direccion_entrega');
@@ -214,9 +214,9 @@ class ClientePedidosTest extends TestCase
     {
         $this->crearCliente('sin-token@test.com');
 
-        $this->getJson('/api/v1/cliente/solicitudes')->assertStatus(401);
+        $this->getJson('/api/v1/cliente/mis-registros')->assertStatus(401);
         $this->getJson('/api/v1/cliente/donaciones')->assertStatus(401);
-        $this->postJson('/api/v1/cliente/solicitudes', [])->assertStatus(401);
+        $this->postJson('/api/v1/cliente/mis-registros', [])->assertStatus(401);
     }
 
     public function test_admin_no_puede_crear_solicitudes_de_cliente(): void
@@ -230,7 +230,7 @@ class ClientePedidosTest extends TestCase
         ]);
 
         $this->withToken($admin->createToken('test')->plainTextToken)
-            ->postJson('/api/v1/cliente/solicitudes', [])
+            ->postJson('/api/v1/cliente/mis-registros', [])
             ->assertStatus(403);
     }
 
@@ -241,7 +241,7 @@ class ClientePedidosTest extends TestCase
         $token = $this->tokenDe($cuenta);
 
         $this->withToken($token)
-            ->postJson('/api/v1/cliente/solicitudes', [
+            ->postJson('/api/v1/cliente/mis-registros', [
                 'direccion_entrega' => 'Flujo 1',
                 'id_alimento' => $idAlimento,
                 'cantidad' => 3,
@@ -256,7 +256,7 @@ class ClientePedidosTest extends TestCase
                 'cantidad' => 4,
             ])->assertStatus(201);
 
-        $pedidos = $this->withToken($token)->getJson('/api/v1/cliente/solicitudes')->assertOk();
+        $pedidos = $this->withToken($token)->getJson('/api/v1/cliente/mis-registros')->assertOk();
         $donaciones = $this->withToken($token)->getJson('/api/v1/cliente/donaciones')->assertOk();
 
         $this->assertCount(1, $pedidos->json('solicitudes.data'));
