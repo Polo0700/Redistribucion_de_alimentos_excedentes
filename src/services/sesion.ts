@@ -7,6 +7,7 @@ export type UsuarioSesion = {
   apellido?: string
   correo: string
   rol?: string
+  avatar_url?: string
 }
 
 export type SesionCliente = {
@@ -33,4 +34,9 @@ export function guardarSesion(sesion: SesionCliente): void {
 
 export function limpiarSesion(): void {
   sessionStorage.removeItem(CLAVE_SESION)
+}
+
+export function actualizarUsuarioSesion(usuario: UsuarioSesion): void {
+  const actual = leerSesion()
+  if (actual) guardarSesion({ ...actual, usuario })
 }

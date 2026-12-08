@@ -8,15 +8,20 @@ import { limpiarSesion, leerSesion } from './sesion'
 type Opciones = {
   metodo?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   cuerpo?: unknown
+  formData?: FormData
   privada?: boolean
 }
 
 async function request(recurso: string, opciones: Opciones = {}): Promise<Response> {
-  const { metodo = 'GET', cuerpo, privada = true } = opciones
+  const { metodo = 'GET', cuerpo, formData, privada = true } = opciones
   const headers = new Headers()
   headers.set('Accept', 'application/json')
 
-  if (cuerpo !== undefined) headers.set('Content-Type', 'application/json')
+  if (formData) {
+    // Sin Content-Type: el navegador agrega el boundary de multipart.
+  } else if (cuerpo !== undefined) {
+    headers.set('Content-Type', 'application/json')
+  }
 
   if (privada) {
     const sesion = leerSesion()
@@ -29,7 +34,7 @@ async function request(recurso: string, opciones: Opciones = {}): Promise<Respon
     respuesta = await fetch(apiUrl(recurso), {
       method: metodo,
       headers,
-      body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+      body: formData ?? (cuerpo === undefined ? undefined : JSON.stringify(cuerpo)),
     })
   } catch {
     throw new ApiError(null, 'Error de red al conectarse con la API')

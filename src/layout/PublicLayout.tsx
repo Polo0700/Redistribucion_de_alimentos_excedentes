@@ -130,10 +130,20 @@ export function PublicLayout() {
             {sesion ? (
               <>
                 <span
-                  className="hidden text-xs text-gray-500 lg:inline"
+                  className="hidden items-center lg:flex"
                   data-location={location.pathname}
                 >
-                  {sesion.usuario.nombre}
+                  {sesion.usuario.avatar_url ? (
+                    <img
+                      src={sesion.usuario.avatar_url}
+                      alt="Avatar"
+                      className="h-8 w-8 rounded-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-xs text-gray-500">
+                      {sesion.usuario.nombre}
+                    </span>
+                  )}
                 </span>
                 <button
                   type="button"
