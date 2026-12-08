@@ -21,6 +21,7 @@ class ClienteRegistroRequest extends FormRequest
             'telefono' => ['required', 'string', 'max:100'],
             'direccion' => ['required', 'string', 'max:200'],
             'password' => ['required', 'string', 'min:8'],
+            'recaptcha_token' => ['nullable', 'string', 'max:2048'],
         ];
     }
 

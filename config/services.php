@@ -45,4 +45,9 @@ return [
         'client_id' => env('GOOGLE_CLIENT_ID'),
     ],
 
+    'recaptcha' => [
+        'enabled' => (bool) env('RECAPTCHA_ENABLED', false),
+        'secret' => env('RECAPTCHA_SECRET_KEY'),
+    ],
+
 ];

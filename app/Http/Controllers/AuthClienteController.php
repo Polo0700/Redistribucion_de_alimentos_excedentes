@@ -8,6 +8,7 @@ use App\Http\Resources\UsuarioResource;
 use App\Models\CuentaAcceso;
 use App\Models\Rol;
 use App\Models\Usuario;
+use App\Services\RecaptchaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -21,9 +22,15 @@ class AuthClienteController extends Controller
     | Endpoint público: crea el Usuario y su CuentaAcceso asignando
     | automáticamente el rol de Cliente.
     */
-    public function registrar(ClienteRegistroRequest $request): JsonResponse
+    public function registrar(ClienteRegistroRequest $request, RecaptchaService $recaptcha): JsonResponse
     {
         $datos = $request->validated();
+
+        if (! $recaptcha->verificar($datos['recaptcha_token'] ?? '', $request->ip())) {
+            return response()->json([
+                'message' => 'No se pudo verificar reCAPTCHA. Intente de nuevo.',
+            ], 422);
+        }
 
         // el rol de Cliente se asigna en el backend (nunca viene del payload)
         $rol = Rol::firstOrCreate(
