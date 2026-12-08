@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
 import { Skeleton, StateBlock } from '../components/Skeleton'
 import { errorMessage } from '../services/errores'
@@ -26,7 +27,12 @@ export default function PaymentHistoryPage() {
     <div>
       <PageHeader
         title="Historial de pagos"
-        description="Consulta tus confirmaciones de donación."
+        description="Consulta tus pagos y confirmaciones."
+        action={
+          <Link to="/pago" className="text-sm text-emerald-700 hover:underline">
+            Pagar pedido
+          </Link>
+        }
       />
 
       {loading ? (
@@ -53,7 +59,7 @@ export default function PaymentHistoryPage() {
               <tr>
                 <th className="px-4 py-3">Recurso</th>
                 <th className="px-4 py-3">Fecha/Hora</th>
-                <th className="px-4 py-3">Método donación</th>
+                <th className="px-4 py-3">Método de pago</th>
                 <th className="px-4 py-3">Transacción</th>
                 <th className="px-4 py-3">Monto</th>
                 <th className="px-4 py-3">Estado</th>
@@ -69,7 +75,9 @@ export default function PaymentHistoryPage() {
                     <div>{p.numero_serie_transaccion}</div>
                     <div className="text-xs text-gray-500">{p.referencia_pasarela}</div>
                   </td>
-                  <td className="px-4 py-3">$0.00 MXN <span className="text-xs text-gray-500">(donación)</span></td>
+                  <td className="px-4 py-3">
+                    ${Number(p.monto_pagado ?? 0).toFixed(2)} MXN
+                  </td>
                   <td className="px-4 py-3">
                     <span className={`rounded-full px-2 py-1 text-xs ${
                       p.estado_pago === 'Aprobado'
