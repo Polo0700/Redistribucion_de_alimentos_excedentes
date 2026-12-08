@@ -16,6 +16,7 @@ use App\Http\Controllers\ClienteAvatarController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\ClienteCatalogoController;
 use App\Http\Controllers\ClienteDonacionController;
+use App\Http\Controllers\ClienteDonacionMonetariaController;
 use App\Http\Controllers\ClienteSolicitudController;
 use App\Http\Controllers\ClienteOperacionController;
 use App\Http\Controllers\ClientePagoController;
@@ -204,6 +205,10 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         Route::get('/donaciones', [ClienteDonacionController::class, 'index'])->name('cliente.donaciones.index');
 
         Route::post('/donaciones', [ClienteDonacionController::class, 'store'])->name('cliente.donaciones.store');
+
+        Route::post('/donaciones/checkout', [ClienteDonacionMonetariaController::class, 'checkout'])->name('cliente.donaciones.checkout');
+
+        Route::post('/donaciones/confirmar', [ClienteDonacionMonetariaController::class, 'confirmar'])->name('cliente.donaciones.confirmar');
 
         // Registros propios los pedidos (solicitudes)
         // del cliente autenticado, con detalle y cancelación protegidos
