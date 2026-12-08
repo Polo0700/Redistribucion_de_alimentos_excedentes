@@ -91,6 +91,10 @@
                                 {{ auth('admin')->user()->username }}
                             </p>
 
+                            <p class="text-xs font-medium text-gray-500">
+                                Nivel {{ auth('admin')->user()->nivel }}
+                            </p>
+
                         </div>
 
                         <ul class="py-1">
@@ -182,6 +186,14 @@
                 </li>
 
 
+                @cannot('admin.crear')
+                <li>
+                    <div class="px-2 py-2 text-xs text-gray-400">
+                        Tu nivel solo permite consultar.
+                    </div>
+                </li>
+                @endcannot
+
                 <!-- USUARIOS -->
 
                 <li>
@@ -218,7 +230,8 @@
                 </li>
 
 
-                <!-- CUENTAS -->
+                @can('admin.gestionar-cuentas')
+<!-- CUENTAS -->
 
                 <li>
 
@@ -234,6 +247,7 @@
                     </a>
 
                 </li>
+@endcan
 
 
                 <!-- ALIMENTOS -->

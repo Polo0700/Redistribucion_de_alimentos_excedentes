@@ -2,44 +2,31 @@
 
 namespace Tests\Concerns;
 
-use App\Models\CuentaAcceso;
-use App\Models\Rol;
-use App\Models\Usuario;
+use App\Models\Administrador;
+use Illuminate\Support\Facades\Hash;
 
 trait AutenticaComoAdmin
 {
     /**
-     * Crea un administrador mínimo y autentica el request como él (guard admin).
+     * Crea un administrador de nivel 3 y autentica el request como él
+     * en el guardia admin.
+     *
+     * El nivel 3 es el que tiene todas las capacidades, de modo que las
+     * pruebas de CRUD existentes sigan funcionando. Las restricciones por
+     * nivel se comprueban en NivelesAdminTest.
      */
-    protected function actingAsAdmin(): CuentaAcceso
+    protected function actingAsAdmin(int $nivel = 3): Administrador
     {
-        $rol = Rol::create([
-            'nombre' => 'Administrador',
-            'descripcion' => 'Acceso al panel administrativo',
-            'estado' => 1,
+        $admin = Administrador::create([
+            'nombre_completo' => 'Admin Sistema',
+            'username' => 'admin.sistema',
+            'password' => Hash::make('password123'),
+            'activo' => true,
+            'nivel' => $nivel,
         ]);
 
-        $usuario = Usuario::create([
-            'id_rol' => $rol->id,
-            'nombre' => 'Admin',
-            'apellido' => 'Sistema',
-            'correo' => 'admin-sistema@test.com',
-            'telefono' => '0000000000',
-            'direccion' => 'Direccion test',
-            'fecha_registro' => now(),
-            'estado' => 1,
-        ]);
+        $this->actingAs($admin, 'admin');
 
-        $cuenta = CuentaAcceso::create([
-            'id_usuario' => $usuario->id,
-            'proveedor' => 'Correo',
-            'identificador_externo' => 'admin-sistema@test.com',
-            'contrasena_hash' => bcrypt('12345678'),
-            'fecha_ultimo_acceso' => now(),
-        ]);
-
-        $this->actingAs($cuenta, 'admin');
-
-        return $cuenta;
+        return $admin;
     }
 }

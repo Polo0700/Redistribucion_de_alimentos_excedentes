@@ -41,12 +41,14 @@
 
             </a>
 
-            <a href="{{ route('cuentas-acceso.create') }}"
+            @can('admin.crear')
+<a href="{{ route('cuentas-acceso.create') }}"
                class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
                 + Nueva cuenta
 
             </a>
+@endcan
 
         </div>
 
@@ -159,12 +161,15 @@
 
                             </a>
 
-                           <a href="{{ route('cuentas-acceso.edit', $cuenta->id_cuenta) }}"
+                           @can('admin.editar')
+<a href="{{ route('cuentas-acceso.edit', $cuenta->id_cuenta) }}"
                              class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg">
                                Editar
                                  </a>
+@endcan
 
-                            <form action="{{ route('cuentas-acceso.destroy', $cuenta->id_cuenta) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('cuentas-acceso.destroy', $cuenta->id_cuenta) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar esta cuenta de acceso? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -175,6 +180,7 @@
 
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

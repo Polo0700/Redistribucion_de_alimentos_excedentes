@@ -41,12 +41,14 @@
 
             </a>
 
-            <a href="{{ route('alimentos.create') }}"
+            @can('admin.crear')
+<a href="{{ route('alimentos.create') }}"
                class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
                 + Nuevo alimento
 
             </a>
+@endcan
 
         </div>
 
@@ -183,12 +185,15 @@
 
                             </a>
 
-                                 <a href="{{ route('alimentos.edit', $alimento->id_alimento) }}"
+                                 @can('admin.editar')
+<a href="{{ route('alimentos.edit', $alimento->id_alimento) }}"
                                     class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg">
                                   Editar
                                    </a>
+@endcan
 
-                            <form action="{{ route('alimentos.destroy', $alimento->id_alimento) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('alimentos.destroy', $alimento->id_alimento) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar este alimento? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -199,6 +204,7 @@
 
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

@@ -41,12 +41,14 @@
 
         </a>
 
-        <a href="{{ route('listas-deseos.create') }}"
+        @can('admin.crear')
+<a href="{{ route('listas-deseos.create') }}"
            class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
             + Nueva lista
 
         </a>
+@endcan
 
     </div>
 
@@ -127,12 +129,15 @@
                                 Ver
                             </a>
 
-                            <a href="{{ route('listas-deseos.edit', $lista->id_lista) }}"
+                            @can('admin.editar')
+<a href="{{ route('listas-deseos.edit', $lista->id_lista) }}"
                              class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg">
                                Editar
                              </a>
+@endcan
 
-                            <form action="{{ route('listas-deseos.destroy', $lista->id_lista) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('listas-deseos.destroy', $lista->id_lista) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar esta lista de deseos? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -141,6 +146,7 @@
                                     Eliminar
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

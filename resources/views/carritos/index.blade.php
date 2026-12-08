@@ -41,12 +41,14 @@
 
         </a>
 
-        <a href="{{ route('carritos.create') }}"
+        @can('admin.crear')
+<a href="{{ route('carritos.create') }}"
            class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
             + Nuevo carrito
 
         </a>
+@endcan
 
     </div>
 
@@ -129,12 +131,15 @@
                                 Ver
                             </a>
 
-                           <a href="{{ route('carritos.edit', $carrito->id_carrito) }}"
+                           @can('admin.editar')
+<a href="{{ route('carritos.edit', $carrito->id_carrito) }}"
                             class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg">
                              Editar
                                  </a>
+@endcan
 
-                            <form action="{{ route('carritos.destroy', $carrito->id_carrito) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('carritos.destroy', $carrito->id_carrito) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar este carrito? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -143,6 +148,7 @@
                                     Eliminar
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

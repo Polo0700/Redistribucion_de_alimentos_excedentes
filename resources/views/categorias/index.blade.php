@@ -41,12 +41,14 @@
 
             </a>
 
-            <a href="{{ route('categorias.create') }}"
+            @can('admin.crear')
+<a href="{{ route('categorias.create') }}"
                class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
                 + Nueva categoría
 
             </a>
+@endcan
 
         </div>
 
@@ -161,12 +163,15 @@
 
                             </a>
 
-                              <a href="{{ route('categorias.edit', $categoria->id_categoria) }}"
+                              @can('admin.editar')
+<a href="{{ route('categorias.edit', $categoria->id_categoria) }}"
                                class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg">
                                  Editar
                                    </a>
+@endcan
 
-                            <form action="{{ route('categorias.destroy', $categoria->id_categoria) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('categorias.destroy', $categoria->id_categoria) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar esta categoría? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -177,6 +182,7 @@
 
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

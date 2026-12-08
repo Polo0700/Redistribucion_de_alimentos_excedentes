@@ -12,6 +12,7 @@ use App\Http\Controllers\ListaDeseoController;
 use App\Http\Controllers\RolController;
 use App\Http\Controllers\SolicitudController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Middleware\AutorizaNivelAdmin;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,7 +43,7 @@ Route::post('/admin/logout', [AuthAdminController::class, 'out'])->name('admin.l
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('auth:admin')->group(function () {
+Route::middleware(['auth:admin', AutorizaNivelAdmin::class])->group(function () {
 
     Route::view('/dashboard', 'dashboard')->name('dashboard');
 

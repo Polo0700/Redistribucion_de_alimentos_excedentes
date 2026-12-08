@@ -41,12 +41,14 @@
 
         </a>
 
-        <a href="{{ route('solicitudes.create') }}"
+        @can('admin.crear')
+<a href="{{ route('solicitudes.create') }}"
            class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
             + Nueva solicitud
 
         </a>
+@endcan
 
     </div>
 
@@ -134,12 +136,15 @@
                                 Ver
                             </a>
 
-                           <a href="{{ route('solicitudes.edit', $solicitud->id_solicitud) }}"
+                           @can('admin.editar')
+<a href="{{ route('solicitudes.edit', $solicitud->id_solicitud) }}"
                              class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg">
                               Editar
                             </a>
+@endcan
 
-                            <form action="{{ route('solicitudes.destroy', $solicitud->id_solicitud) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('solicitudes.destroy', $solicitud->id_solicitud) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar esta solicitud? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -148,6 +153,7 @@
                                     Eliminar
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

@@ -141,7 +141,8 @@
                                 Ver
                             </a>
 
-                            <form action="{{ route('acciones.destroy', $accion->id_accion) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('acciones.destroy', $accion->id_accion) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar esta acción importante? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -150,6 +151,7 @@
                                     Eliminar
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

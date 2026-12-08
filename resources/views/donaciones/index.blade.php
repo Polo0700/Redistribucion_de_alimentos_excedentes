@@ -41,12 +41,14 @@
 
             </a>
 
-            <a href="{{ route('donaciones.create') }}"
+            @can('admin.crear')
+<a href="{{ route('donaciones.create') }}"
                class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
                 + Nueva donación
 
             </a>
+@endcan
 
         </div>
 
@@ -171,12 +173,15 @@
 
                             </a>
 
-                         <a href="{{ route('donaciones.edit', $donacion->id_donacion) }}"
+                         @can('admin.editar')
+<a href="{{ route('donaciones.edit', $donacion->id_donacion) }}"
                            class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg">
                              Editar
                                 </a>
+@endcan
 
-                            <form action="{{ route('donaciones.destroy', $donacion->id_donacion) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('donaciones.destroy', $donacion->id_donacion) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar esta donación? Se puede restaurar después.')">
                                 @csrf
                                 @method('DELETE')
@@ -187,6 +192,7 @@
 
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

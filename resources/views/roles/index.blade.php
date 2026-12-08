@@ -41,12 +41,14 @@
 
         </a>
 
-        <a href="{{ route('roles.create') }}"
+        @can('admin.crear')
+<a href="{{ route('roles.create') }}"
            class="px-5 py-2.5 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700">
 
             + Nuevo rol
 
         </a>
+@endcan
 
     </div>
 
@@ -159,12 +161,15 @@
         </a>
 
         
-        <a href="{{ route('roles.edit', $rol->id) }}"
+        @can('admin.editar')
+<a href="{{ route('roles.edit', $rol->id) }}"
            class="px-3 py-1 text-sm bg-yellow-500 text-white rounded-lg hover:bg-yellow-600">
             Editar
         </a>
+@endcan
 
-        <form action="{{ route('roles.destroy', $rol->id) }}" method="POST"
+        @can('admin.eliminar')
+<form action="{{ route('roles.destroy', $rol->id) }}" method="POST"
               onsubmit="return confirm('¿Eliminar este rol? Se puede restaurar después.')">
             @csrf
             @method('DELETE')
@@ -173,6 +178,7 @@
                 Eliminar
             </button>
         </form>
+@endcan
 
     </div>
 </td>

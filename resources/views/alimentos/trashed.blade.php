@@ -94,7 +94,8 @@
 
                         <div class="flex gap-2">
 
-                            <form action="{{ route('alimentos.restore', $alimento->id_alimento) }}" method="POST"
+                            @can('admin.editar')
+<form action="{{ route('alimentos.restore', $alimento->id_alimento) }}" method="POST"
                                   onsubmit="return confirm('¿Restaurar este alimento? Volverá a mostrarse en el listado principal.')">
                                 @csrf
                                 @method('PATCH')
@@ -103,8 +104,10 @@
                                     Restaurar
                                 </button>
                             </form>
+@endcan
 
-                            <form action="{{ route('alimentos.forceDestroy', $alimento->id_alimento) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('alimentos.forceDestroy', $alimento->id_alimento) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar DEFINITIVAMENTE? Esta acción no se puede deshacer.')">
                                 @csrf
                                 @method('DELETE')
@@ -113,6 +116,7 @@
                                     Eliminar definitivamente
                                 </button>
                             </form>
+@endcan
 
                         </div>
 

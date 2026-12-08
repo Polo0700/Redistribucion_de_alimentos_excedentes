@@ -88,7 +88,8 @@
 
                         <div class="flex gap-2">
 
-                            <form action="{{ route('categorias.restore', $categoria->id_categoria) }}" method="POST"
+                            @can('admin.editar')
+<form action="{{ route('categorias.restore', $categoria->id_categoria) }}" method="POST"
                                   onsubmit="return confirm('¿Restaurar esta categoría? Volverá a mostrarse en el listado principal.')">
                                 @csrf
                                 @method('PATCH')
@@ -97,8 +98,10 @@
                                     Restaurar
                                 </button>
                             </form>
+@endcan
 
-                            <form action="{{ route('categorias.forceDestroy', $categoria->id_categoria) }}" method="POST"
+                            @can('admin.eliminar')
+<form action="{{ route('categorias.forceDestroy', $categoria->id_categoria) }}" method="POST"
                                   onsubmit="return confirm('¿Eliminar DEFINITIVAMENTE? Esta acción no se puede deshacer.')">
                                 @csrf
                                 @method('DELETE')
@@ -107,6 +110,7 @@
                                     Eliminar definitivamente
                                 </button>
                             </form>
+@endcan
 
                         </div>
 
