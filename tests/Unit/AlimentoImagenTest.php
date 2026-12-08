@@ -3,6 +3,7 @@
 namespace Tests\Unit;
 
 use App\Models\Alimento;
+use App\Http\Resources\AlimentoResource;
 use Tests\TestCase;
 
 class AlimentoImagenTest extends TestCase
@@ -30,5 +31,15 @@ class AlimentoImagenTest extends TestCase
         $alimento = new Alimento(['imagen' => null]);
 
         $this->assertNull($alimento->imagen_url);
+    }
+
+    public function test_el_resource_del_catalogo_respeta_urls_absolutas(): void
+    {
+        $url = 'https://res.cloudinary.com/demo/image/upload/alimentos/manzana.jpg';
+        $alimento = new Alimento(['imagen' => $url]);
+
+        $datos = (new AlimentoResource($alimento))->resolve();
+
+        $this->assertSame($url, $datos['imagen_url']);
     }
 }

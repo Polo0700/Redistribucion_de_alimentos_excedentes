@@ -15,7 +15,7 @@ class AlimentoResource extends JsonResource
             'nombre' => $this->nombre,
             'descripcion' => $this->descripcion,
             'estado' => (bool) $this->estado,
-            'imagen_url' => $this->imagen ? asset('storage/'.$this->imagen) : null,
+            'imagen_url' => $this->imagen_url,
             'categoria' => $this->whenLoaded('categoria', fn () => new CategoriaAlimentoResource($this->categoria)),
         ];
     }
