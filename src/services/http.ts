@@ -46,13 +46,22 @@ async function request(recurso: string, opciones: Opciones = {}): Promise<Respon
 
   if (!respuesta.ok) {
     let campos: Record<string, string[]> | undefined
+    let mensaje: string | undefined
     try {
-      const cuerpoError = (await respuesta.json()) as { errors?: Record<string, string[]> }
+      const cuerpoError = (await respuesta.json()) as {
+        message?: string
+        errors?: Record<string, string[]>
+      }
+      mensaje = cuerpoError.message
       campos = cuerpoError.errors
     } catch {
       // La API no siempre devuelve JSON (por ejemplo un 500 de Laravel).
     }
-    throw new ApiError(respuesta.status, `ERROR HTTP status: ${respuesta.status}`, campos)
+    throw new ApiError(
+      respuesta.status,
+      mensaje || `ERROR HTTP status: ${respuesta.status}`,
+      campos,
+    )
   }
 
   return respuesta

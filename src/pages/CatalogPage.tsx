@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   getCatalogoPublico,
   normalizarImagen,
@@ -37,6 +37,9 @@ export default function CatalogPage() {
   const [error, setError] = useState<string | null>(null);
   const [items, setItems] = useState<CatalogoItem[]>([]);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [busqueda, setBusqueda] = useState("");
+  const [categoria, setCategoria] = useState("todas");
+  const [disponibilidad, setDisponibilidad] = useState("todas");
   const { agregarCarrito, agregarFavorito, favoritos } = useTemporal();
 
   useEffect(() => {
@@ -46,11 +49,38 @@ export default function CatalogPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Categorías reales que vienen de la API, sin listas escritas a mano.
+  const categorias = useMemo(() => {
+    const nombres = new Set<string>();
+    items.forEach((item) => {
+      if (item.categoria?.nombre) nombres.add(item.categoria.nombre);
+    });
+    return Array.from(nombres).sort((a, b) => a.localeCompare(b));
+  }, [items]);
+
+  const visibles = useMemo(() => {
+    const texto = busqueda.trim().toLowerCase();
+    return items.filter((item) => {
+      if (categoria !== "todas" && (item.categoria?.nombre ?? "") !== categoria) {
+        return false;
+      }
+      if (disponibilidad === "disponible" && !item.estado) return false;
+      if (disponibilidad === "no-disponible" && item.estado) return false;
+      if (
+        texto &&
+        !`${item.nombre} ${item.descripcion ?? ""}`.toLowerCase().includes(texto)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [items, categoria, disponibilidad, busqueda]);
+
   return (
     <div>
       <PageHeader
         title="Catálogo público"
-        description="5.3 · Alimentos disponibles para consulta pública."
+        description="Explora los alimentos disponibles."
       />
 
       {aviso && (
@@ -63,16 +93,29 @@ export default function CatalogPage() {
         <input
           className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
           placeholder="Buscar alimento..."
+          value={busqueda}
+          onChange={(event) => setBusqueda(event.target.value)}
         />
-        <select className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
-          <option>Todas las categorías</option>
-          <option>Frutas</option>
-          <option>Panadería</option>
+        <select
+          className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
+          value={categoria}
+          onChange={(event) => setCategoria(event.target.value)}
+        >
+          <option value="todas">Todas las categorías</option>
+          {categorias.map((nombre) => (
+            <option key={nombre} value={nombre}>
+              {nombre}
+            </option>
+          ))}
         </select>
-        <select className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
-          <option>Disponibilidad</option>
-          <option>Disponible</option>
-          <option>Limitado</option>
+        <select
+          className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
+          value={disponibilidad}
+          onChange={(event) => setDisponibilidad(event.target.value)}
+        >
+          <option value="todas">Toda la disponibilidad</option>
+          <option value="disponible">Disponible</option>
+          <option value="no-disponible">No disponible</option>
         </select>
       </div>
 
@@ -103,9 +146,22 @@ export default function CatalogPage() {
         />
       )}
 
-      {!loading && !error && items.length > 0 && (
+      {!loading && !error && items.length > 0 && visibles.length === 0 && (
+        <StateBlock
+          title="Sin resultados"
+          description="Ningún alimento coincide con los filtros elegidos."
+          actionLabel="Limpiar filtros"
+          onAction={() => {
+            setBusqueda("");
+            setCategoria("todas");
+            setDisponibilidad("todas");
+          }}
+        />
+      )}
+
+      {!loading && !error && visibles.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item) => (
+          {visibles.map((item) => (
             <article
               key={item.id_alimento}
               className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm"
