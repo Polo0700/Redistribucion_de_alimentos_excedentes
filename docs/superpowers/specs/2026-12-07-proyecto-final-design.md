@@ -156,8 +156,8 @@ No se crean tablas nuevas para pagos: `pagos` ya admite `id_solicitud` e
 
 - Servicio desde `final/api`, con MySQL del mismo proyecto.
 - Variables: `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, credenciales
-  de MySQL, `FRONTEND_URL`, `CLOUDINARY_URL`, `GOOGLE_CLIENT_ID`, `RECAPTCHA_SECRET_KEY`,
-  `STRIPE_SECRET`.
+  de MySQL, `FRONTEND_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`,
+  `CLOUDINARY_API_SECRET`, `GOOGLE_CLIENT_ID`, `RECAPTCHA_SECRET_KEY`, `STRIPE_SECRET`.
 - Comando de arranque: migrar y servir en `$PORT`.
 - Primera carga de datos: ejecutar los seeders una vez.
 

@@ -60,6 +60,7 @@ class AuthClienteController extends Controller
                 'nombre' => $usuario->nombre,
                 'apellido' => $usuario->apellido,
                 'correo' => $usuario->correo,
+                'avatar_url' => $usuario->avatar_url,
                 'rol' => $rol->nombre,
             ],
             'token' => $token,
@@ -105,6 +106,7 @@ class AuthClienteController extends Controller
                 'nombre' => $usuario->nombre,
                 'apellido' => $usuario->apellido,
                 'correo' => $usuario->correo,
+                'avatar_url' => $usuario->avatar_url,
             ],
         ], 200);
     }

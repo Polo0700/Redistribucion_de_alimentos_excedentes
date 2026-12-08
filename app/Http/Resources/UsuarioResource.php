@@ -17,6 +17,7 @@ class UsuarioResource extends JsonResource
             'correo' => $this->correo,
             'telefono' => $this->telefono,
             'direccion' => $this->direccion,
+            'avatar_url' => $this->avatar_url,
             'fecha_registro' => $this->fecha_registro,
             'estado' => (bool) $this->estado,
             'rol' => $this->whenLoaded('rol', fn () => new RolResource($this->rol)),

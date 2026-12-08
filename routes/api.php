@@ -12,6 +12,7 @@ use App\Http\Controllers\RolController;
 use App\Http\Controllers\SolicitudController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\AuthClienteController;
+use App\Http\Controllers\ClienteAvatarController;
 use App\Http\Controllers\ClienteCatalogoController;
 use App\Http\Controllers\ClienteDonacionController;
 use App\Http\Controllers\ClienteSolicitudController;
@@ -189,6 +190,8 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         Route::get('/perfil', [AuthClienteController::class, 'perfil'])->name('cliente.perfil');
 
         Route::patch('/perfil', [AuthClienteController::class, 'actualizarPerfil'])->name('cliente.perfil.update');
+
+        Route::post('/perfil/avatar', [ClienteAvatarController::class, 'store'])->name('cliente.perfil.avatar');
 
         Route::get('/alimentos', [AlimentoController::class, 'index'])->name('cliente.alimentos.index');
 

@@ -24,6 +24,7 @@ class Usuario extends Model
         'correo',
         'telefono',
         'direccion',
+        'avatar_url',
         'fecha_registro',
         'estado',
     ];
