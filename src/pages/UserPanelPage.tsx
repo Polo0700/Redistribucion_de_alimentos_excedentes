@@ -56,12 +56,12 @@ export default function UserPanelPage() {
           <Link to="/mis-pedidos" className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm hover:border-emerald-300">
             <p className="text-sm text-gray-500">Mis pedidos</p>
             <p className="mt-2 text-3xl font-semibold text-emerald-700">{resumen.pedidos}</p>
-            <p className="mt-1 text-xs text-gray-500">Solicitudes propias por API</p>
+            <p className="mt-1 text-xs text-gray-500">Tus solicitudes y su estado</p>
           </Link>
           <Link to="/mis-apartados" className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm hover:border-emerald-300">
             <p className="text-sm text-gray-500">Mis apartados</p>
             <p className="mt-2 text-3xl font-semibold text-emerald-700">{resumen.apartados}</p>
-            <p className="mt-1 text-xs text-gray-500">Apartados propios por API</p>
+            <p className="mt-1 text-xs text-gray-500">Alimentos que has apartado</p>
           </Link>
           <Link to="/mis-reservaciones" className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm hover:border-emerald-300">
             <p className="text-sm text-gray-500">Mis reservaciones</p>

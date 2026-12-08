@@ -35,7 +35,7 @@ async function publicFetch(url: string): Promise<Response> {
   try {
     respuesta = await fetch(url, { headers })
   } catch {
-    throw new ApiError(null, 'Error de red al conectarse con la API')
+    throw new ApiError(null, 'No pudimos conectar. Revisa tu conexión e intenta de nuevo.')
   }
 
   if (!respuesta.ok) {

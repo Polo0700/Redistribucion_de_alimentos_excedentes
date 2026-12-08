@@ -12,15 +12,15 @@ export class ApiError extends Error {
 }
 
 const MENSAJES_ERROR: Record<number, string> = {
-  400: 'Solicitud incorrecta. Por favor, revise los datos enviados.',
-  401: 'Su sesión caducó o no es válida. Inicie sesión nuevamente.',
-  403: 'No tiene permisos para acceder a este recurso.',
-  422: 'Revise los datos del formulario. Hay campos inválidos.',
-  404: 'Recurso no encontrado. Por favor, verifique la URL.',
-  500: 'Error interno del servidor. Por favor, inténtelo más tarde.',
-  502: 'Puerta de enlace incorrecta. Por favor, inténtelo más tarde.',
-  503: 'Servicio no disponible. Por favor, inténtelo más tarde.',
-  504: 'Tiempo de espera de la puerta de enlace agotado. Por favor, inténtelo más tarde.',
+  400: 'Revisa los datos e intenta de nuevo.',
+  401: 'Tu sesión expiró. Inicia sesión de nuevo.',
+  403: 'No tienes permiso para realizar esta acción.',
+  404: 'No encontramos la información solicitada.',
+  422: 'Revisa los datos del formulario.',
+  500: 'Algo salió mal. Intenta de nuevo más tarde.',
+  502: 'El servicio no respondió. Intenta de nuevo.',
+  503: 'El servicio no está disponible. Intenta de nuevo más tarde.',
+  504: 'El servicio tardó demasiado. Intenta de nuevo.',
 }
 
 export function errorMessage(error: unknown): string {
@@ -28,7 +28,7 @@ export function errorMessage(error: unknown): string {
     return 'Error desconocido. Por favor, inténtelo más tarde.'
   }
   if (error.status === null) {
-    return 'No se pudo conectar con la API. Verifique que el servidor esté encendido.'
+    return 'No pudimos conectar. Revisa tu conexión e intenta de nuevo.'
   }
   // Errores de validación: mostrar el primer campo con problema.
   if (error.campos) {
@@ -46,6 +46,6 @@ export function errorMessage(error: unknown): string {
   }
   return (
     MENSAJES_ERROR[error.status] ??
-    `Parece que algo no funcionó. Código de error: ${error.status}.`
+    'No pudimos completar la operación. Intenta de nuevo.'
   )
 }

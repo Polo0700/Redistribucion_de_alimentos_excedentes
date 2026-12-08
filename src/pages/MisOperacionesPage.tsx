@@ -18,14 +18,14 @@ type Props = {
 const config = {
   apartado: {
     titulo: 'Mis apartados',
-    descripcion: 'Apartados propios gestionados por API REST.',
+    descripcion: 'Consulta los alimentos que has apartado y su fecha límite.',
     fecha: 'Fecha límite',
     lugar: 'Notas de entrega',
     ok: 'Apartado registrado correctamente.',
   },
   reservacion: {
     titulo: 'Mis reservaciones',
-    descripcion: 'Reservaciones de recogida gestionadas por API REST.',
+    descripcion: 'Consulta tus reservaciones de recogida y su estado.',
     fecha: 'Fecha de recogida',
     lugar: 'Lugar de recogida',
     ok: 'Reservación registrada correctamente.',

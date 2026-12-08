@@ -85,9 +85,9 @@ export default function AboutPage() {
             <section className="rounded-xl border border-stone-200 bg-white p-6">
               <h2 className="text-lg font-semibold">Acerca de la plataforma</h2>
               <p className="mt-3 text-sm leading-6 text-gray-600">
-                Los contadores y categorías se calculan desde la respuesta pública de{' '}
-                <code className="rounded bg-stone-100 px-1">/api/v1/cliente/catalogo</code>.
-                Categorías activas: {info.categorias.join(', ') || 'ninguna'}.
+                Los contadores y categorías se calculan con la información
+                pública del catálogo. Categorías activas:{' '}
+                {info.categorias.join(', ') || 'ninguna'}.
               </p>
             </section>
             <section className="rounded-xl border border-stone-200 bg-white p-6">
