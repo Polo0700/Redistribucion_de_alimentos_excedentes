@@ -36,7 +36,15 @@ class Alimento extends Model
 
     public function getImagenUrlAttribute(): ?string
     {
-        return $this->imagen ? asset('storage/'.$this->imagen) : null;
+        if (! $this->imagen) {
+            return null;
+        }
+
+        // Las imágenes pueden vivir en disco local (storage/) o en un
+        // servicio externo como Cloudinary, que entrega una URL absoluta.
+        return str_starts_with($this->imagen, 'http')
+            ? $this->imagen
+            : asset('storage/'.$this->imagen);
     }
 
     public function categoria(): BelongsTo

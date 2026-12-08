@@ -28,14 +28,40 @@ class ProduccionSeeder extends Seeder
             'Frutas' => 'Frutas frescas.',
             'Verduras' => 'Verduras frescas.',
             'Granos' => 'Granos y cereales.',
+            'Legumbres' => 'Legumbres secas.',
             'Lácteos' => 'Productos lácteos.',
+            'Panadería' => 'Productos de panadería.',
+            'Cereales' => 'Cereales y avena.',
+            'Enlatados' => 'Productos enlatados.',
+            'Bebidas' => 'Bebidas embotelladas.',
+            'Otros' => 'Otros alimentos.',
+        ];
+
+        // Imágenes alojadas en Cloudinary (carpeta alimentos).
+        $imagenes = [
+            'Manzana' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756057/alimentos/manzana.jpg',
+            'Zanahoria' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756066/alimentos/zanahoria.jpg',
+            'Arroz' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756068/alimentos/arroz.jpg',
+            'Frijol' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756069/alimentos/frijol.jpg',
+            'Leche' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756070/alimentos/leche.jpg',
+            'Pan' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756071/alimentos/pan.jpg',
+            'Avena' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756073/alimentos/avena.jpg',
+            'Atún' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756074/alimentos/atun.jpg',
+            'Agua' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756075/alimentos/agua.jpg',
+            'Pasta' => 'https://res.cloudinary.com/vcghottq/image/upload/v1796756076/alimentos/pasta.jpg',
         ];
 
         $alimentos = [
-            'Manzana' => ['Frutas', 'Manzana roja.'],
+            'Manzana' => ['Frutas', 'Manzana fresca.'],
             'Zanahoria' => ['Verduras', 'Zanahoria fresca.'],
             'Arroz' => ['Granos', 'Arroz blanco.'],
-            'Leche' => ['Lácteos', 'Leche entera.'],
+            'Frijol' => ['Legumbres', 'Frijol negro.'],
+            'Leche' => ['Lácteos', 'Leche pasteurizada.'],
+            'Pan' => ['Panadería', 'Pan de caja.'],
+            'Avena' => ['Cereales', 'Avena en hojuelas.'],
+            'Atún' => ['Enlatados', 'Atún enlatado.'],
+            'Agua' => ['Bebidas', 'Agua embotellada.'],
+            'Pasta' => ['Otros', 'Pasta alimenticia.'],
         ];
 
         foreach ($alimentos as $nombre => [$categoria, $descripcion]) {
@@ -44,13 +70,15 @@ class ProduccionSeeder extends Seeder
                 ['descripcion' => $categorias[$categoria], 'estado' => 1],
             );
 
-            Alimento::firstOrCreate(
+            // updateOrCreate: si el alimento ya existía sin imagen, el reseed
+            // le aplica la URL de Cloudinary sin duplicar la fila.
+            Alimento::updateOrCreate(
                 ['nombre' => $nombre],
                 [
                     'id_categoria' => $cat->id_categoria,
                     'descripcion' => $descripcion,
                     'estado' => 1,
-                    'imagen' => null,
+                    'imagen' => $imagenes[$nombre] ?? null,
                 ],
             );
         }

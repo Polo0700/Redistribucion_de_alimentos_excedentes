@@ -19,6 +19,6 @@ class ProduccionSeederTest extends TestCase
 
         $this->assertSame(1, Usuario::where('correo', 'demo@redistribucion.test')->count());
         $this->assertDatabaseHas('administradores', ['username' => 'admin']);
-        $this->assertSame(4, Alimento::count());
+        $this->assertSame(10, Alimento::count());
     }
 }
