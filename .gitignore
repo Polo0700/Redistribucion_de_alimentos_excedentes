@@ -33,4 +33,6 @@ playwright-report
 # Variables de entorno locales (solo llaves públicas de Vite)
 .env
 .env.*
+.vercel
+.env*
 !.env.example
