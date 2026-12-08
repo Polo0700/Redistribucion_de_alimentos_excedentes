@@ -136,6 +136,11 @@ No se crean tablas nuevas para pagos: `pagos` ya admite `id_solicitud` e
 
 - `final/web` parte de `frontend/5.10` (la app del cliente).
 - `src/config.ts` pasa a leer `VITE_API_BASE`.
+- **Menú separado:** "Donar" apunta a `/donar` (acción) y "Historial" a `/historial-pagos`.
+  Hoy el ítem "Donaciones" solo abre el historial y la página de pago no tiene enlace.
+- **Menú móvil:** agregar un botón desplegable; hoy el `<nav>` es `hidden md:flex` y en
+  móvil las secciones privadas quedan inaccesibles.
+- **Enlace "Pagar pedido"** en los pedidos pendientes, para que `/pago` no quede huérfano.
 - **Login**: botón "Continuar con Google" con Google Identity Services.
 - **Registro**: widget reCAPTCHA v2; el token viaja en el cuerpo.
 - **Perfil**: selector de avatar, vista previa y subida; el header muestra la imagen o el
