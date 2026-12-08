@@ -25,7 +25,7 @@ class AdministradorCrudTest extends TestCase
             'username' => 'admin.base',
             'password' => Hash::make('password123'),
             'activo' => true,
-            'nivel' => 1,
+            'nivel' => 3,
         ], $datos));
     }
 

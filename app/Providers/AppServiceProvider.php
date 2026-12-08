@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Administrador;
 use App\Models\Donacion;
 use App\Models\Solicitud;
 use App\Policies\DonacionPolicy;
@@ -33,6 +34,28 @@ class AppServiceProvider extends ServiceProvider
         // propios (usada como alternativa a las Policy por método).
         Gate::define('gestionar-registro-propio', function ($cuenta, $recurso) {
             return $cuenta->id_usuario === $recurso->id_usuario;
+        });
+
+        // Gates de nivel administrativo (Actividad 3.4).
+        // El nivel se consulta siempre desde el Administrador autenticado.
+        Gate::define('admin.consultar', function ($usuario) {
+            return $usuario instanceof Administrador && $usuario->nivel >= 1;
+        });
+
+        Gate::define('admin.crear', function ($usuario) {
+            return $usuario instanceof Administrador && $usuario->nivel >= 2;
+        });
+
+        Gate::define('admin.editar', function ($usuario) {
+            return $usuario instanceof Administrador && $usuario->nivel >= 2;
+        });
+
+        Gate::define('admin.eliminar', function ($usuario) {
+            return $usuario instanceof Administrador && $usuario->nivel >= 3;
+        });
+
+        Gate::define('admin.gestionar-cuentas', function ($usuario) {
+            return $usuario instanceof Administrador && $usuario->nivel >= 3;
         });
     }
 }
