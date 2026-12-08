@@ -25,7 +25,7 @@ export default function PaymentHistoryPage() {
   return (
     <div>
       <PageHeader
-        title="Historial de donaciones"
+        title="Historial de pagos"
         description="Consulta tus confirmaciones de donación."
       />
 
@@ -39,7 +39,7 @@ export default function PaymentHistoryPage() {
         <StateBlock title="No se pudo cargar el historial" description={error} />
       ) : pagos.length === 0 ? (
         <StateBlock
-          title="No hay donaciones registradas"
+          title="No hay pagos registrados"
           description="Tus confirmaciones aparecerán aquí."
           actionLabel="Ir a confirmar"
           onAction={() => {
