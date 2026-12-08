@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('operaciones', function (Blueprint $table) {
             $table->id('id_operacion');
-            $table->foreignId('id_usuario')->constrained('usuarios', 'id_usuario');
+            $table->foreignId('id_usuario')->constrained('usuarios');
             $table->string('tipo', 20); // apartado | reservacion
             $table->foreignId('id_alimento')
                 ->nullable()
