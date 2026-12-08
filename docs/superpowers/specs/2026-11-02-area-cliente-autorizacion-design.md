@@ -53,10 +53,10 @@ Restricciones del usuario: **sin comentarios en el código**; **tocar solo los a
 
 | Método | URL | Regla | Éxito | Errores |
 |---|---|---|---|---|
-| GET | `/api/v1/cliente/solicitudes` | `where id_usuario = token`, paginado | 200 lista | 401 |
-| POST | `/api/v1/cliente/solicitudes` | `id_usuario` del token; valida `direccion_entrega`, `detalles` | 201 | 401, 422 |
-| GET | `/api/v1/cliente/solicitudes/{id}` | Policy `view` → si no es suya: **404** (no exponer que existe) | 200 | 401, 404 |
-| DELETE | `/api/v1/cliente/solicitudes/{id}` | Policy `delete` → solo propia (borrado lógico, sin chequeo de estado) | 204 | 401, 404 si no es suya |
+| GET | `/api/v1/cliente/mis-registros` | `where id_usuario = token`, paginado | 200 lista | 401 |
+| POST | `/api/v1/cliente/mis-registros` | `id_usuario` del token; valida `direccion_entrega`, `detalles` | 201 | 401, 422 |
+| GET | `/api/v1/cliente/mis-registros/{id}` | Policy `view` → si no es suya: **404** (no exponer que existe) | 200 | 401, 404 |
+| DELETE | `/api/v1/cliente/mis-registros/{id}` | Policy `delete` → solo propia (borrado lógico, sin chequeo de estado) | 204 | 401, 404 si no es suya |
 
 ### Donaciones (propias)
 

@@ -101,10 +101,10 @@ Cada uno con: index, store, show, update, destroy + variantes `eliminados`, `res
 ### 5.2 Recursos propios del cliente (propuesto)
 | Endpoint | Regla de propiedad |
 |---|---|
-| `GET /api/v1/cliente/solicitudes` | solo las del `id_usuario` autenticado |
-| `GET /api/v1/cliente/solicitudes/{id}` | 404/403 si no es suya |
-| `POST /api/v1/cliente/solicitudes` | `id_usuario` se toma del token, **nunca del body** |
-| `DELETE /api/v1/cliente/solicitudes/{id}` | solo propia y en estado cancelable |
+| `GET /api/v1/cliente/mis-registros` | solo las del `id_usuario` autenticado |
+| `GET /api/v1/cliente/mis-registros/{id}` | 404/403 si no es suya |
+| `POST /api/v1/cliente/mis-registros` | `id_usuario` se toma del token, **nunca del body** |
+| `DELETE /api/v1/cliente/mis-registros/{id}` | solo propia y en estado cancelable |
 | `GET /api/v1/cliente/donaciones` | solo las suyas |
 | `POST /api/v1/cliente/donaciones` | solo suya |
 | `GET /api/v1/cliente/alimentos` (catálogo) | consulta pública/autenticada, solo lectura |
