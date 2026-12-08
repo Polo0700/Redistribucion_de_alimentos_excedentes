@@ -1,6 +1,6 @@
 import { privateFetch } from './http'
 
-export type TipoRecursoPago = 'pedido' | 'apartado' | 'reservacion'
+export type TipoRecursoPago = 'pedido' | 'apartado' | 'reservacion' | 'donacion'
 export type MetodoPago = 'tarjeta' | 'transferencia' | 'paypal' | 'stripe' | 'mercado_pago'
 
 export type Pago = {

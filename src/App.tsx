@@ -5,6 +5,8 @@ import { PublicLayout } from "./layout/PublicLayout";
 import AboutPage from "./pages/AboutPage";
 import CartPage from "./pages/CartPage";
 import CatalogPage from "./pages/CatalogPage";
+import DonatePage from "./pages/DonatePage";
+import DonationResultPage from "./pages/DonationResultPage";
 import LoginPage from "./pages/LoginPage";
 import MisOperacionesPage from "./pages/MisOperacionesPage";
 import PaymentHistoryPage from "./pages/PaymentHistoryPage";
@@ -55,6 +57,8 @@ export default function App() {
               element={<MisOperacionesPage tipo="reservacion" />}
             />
             <Route path="/pago" element={<PaymentPage />} />
+            <Route path="/donar" element={<DonatePage />} />
+            <Route path="/donar/resultado" element={<DonationResultPage />} />
             <Route path="/historial-pagos" element={<PaymentHistoryPage />} />
           </Route>
 

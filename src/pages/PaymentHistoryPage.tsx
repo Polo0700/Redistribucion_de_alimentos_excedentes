@@ -6,6 +6,7 @@ import { errorMessage } from '../services/errores'
 import { listarPagos, type Pago } from '../services/pagos'
 
 function etiquetaRecurso(p: Pago): string {
+  if (p.tipo_recurso === 'donacion') return 'Donación'
   if (p.tipo_recurso === 'pedido') return `Pedido #${p.id_solicitud}`
   if (p.tipo_recurso === 'apartado') return `Apartado #${p.id_operacion}`
   return `Reservación #${p.id_operacion}`

@@ -143,7 +143,16 @@ export default function PaymentPage() {
       <PageHeader
         title="Confirmar donación"
         description="Confirma la donación de tu operación."
-        action={<Link to="/historial-pagos" className="text-sm text-emerald-700 hover:underline">Ver historial</Link>}
+        action={
+          <div className="flex items-center gap-4">
+            <Link to="/donar" className="text-sm text-emerald-700 hover:underline">
+              Donar
+            </Link>
+            <Link to="/historial-pagos" className="text-sm text-emerald-700 hover:underline">
+              Ver historial
+            </Link>
+          </div>
+        }
       />
 
       {loading ? (
