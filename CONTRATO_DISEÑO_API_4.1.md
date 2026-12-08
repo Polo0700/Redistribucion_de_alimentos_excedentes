@@ -616,10 +616,14 @@ Entrada:
 
 ```json
 {
-  "identificador": "cliente@correo.com",
+  "correo": "cliente@correo.com",
   "password": "contraseña"
 }
 ```
+
+> El campo del cuerpo se llama `correo` y se busca contra la columna
+> `cuentas_acceso.identificador_externo`. El nombre `identificador` que aparecía
+> en versiones previas de este contrato ya no se usa.
 
 Lógica:
 
