@@ -1,6 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
+import { Recaptcha } from '../components/Recaptcha'
+import { RECAPTCHA_SITE_KEY } from '../config'
 import { registrarCliente } from '../services/auth'
 import { errorMessage } from '../services/errores'
 
@@ -28,6 +30,7 @@ export default function RegisterPage() {
   const [formulario, setFormulario] = useState<Record<Campo, string>>(VACIO)
   const [error, setError] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
+  const [recaptchaToken, setRecaptchaToken] = useState('')
 
   function cambiar(evento: ChangeEvent<HTMLInputElement>) {
     const { name, value } = evento.target
@@ -41,9 +44,16 @@ export default function RegisterPage() {
       setError('Las contraseñas no coinciden.')
       return
     }
+    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
+      setError('Completa el reCAPTCHA.')
+      return
+    }
     setEnviando(true)
     try {
-      await registrarCliente(formulario)
+      await registrarCliente({
+        ...formulario,
+        recaptcha_token: recaptchaToken || undefined,
+      })
       navigate('/perfil')
     } catch (e) {
       setError(errorMessage(e))
@@ -80,6 +90,7 @@ export default function RegisterPage() {
             />
           </div>
         ))}
+        {RECAPTCHA_SITE_KEY && <Recaptcha onChange={setRecaptchaToken} />}
         {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <button
           type="submit"

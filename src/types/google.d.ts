@@ -18,5 +18,11 @@ declare global {
         }
       }
     }
+    grecaptcha?: {
+      ready: (callback: () => void) => void
+      render: (elemento: HTMLElement, opciones: Record<string, unknown>) => number
+      reset: (widgetId?: number) => void
+      getResponse: (widgetId?: number) => string
+    }
   }
 }

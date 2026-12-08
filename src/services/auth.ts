@@ -16,6 +16,7 @@ export type DatosRegistro = {
   direccion: string
   password: string
   password_confirmation: string
+  recaptcha_token?: string
 }
 
 export type DatosPerfil = {
