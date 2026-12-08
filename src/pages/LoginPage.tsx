@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
+import { GoogleLoginButton } from '../components/GoogleLoginButton'
+import { GOOGLE_CLIENT_ID } from '../config'
 import { iniciarSesion } from '../services/auth'
 import { errorMessage } from '../services/errores'
 
@@ -63,6 +65,16 @@ export default function LoginPage() {
         >
           {enviando ? 'Entrando…' : 'Entrar'}
         </button>
+        {GOOGLE_CLIENT_ID && (
+          <>
+            <div className="flex items-center gap-3 text-xs text-gray-400">
+              <span className="h-px flex-1 bg-stone-200" />
+              o continúa con
+              <span className="h-px flex-1 bg-stone-200" />
+            </div>
+            <GoogleLoginButton onError={setError} />
+          </>
+        )}
         <p className="text-center text-sm text-gray-500">
           ¿No tienes cuenta? <Link to="/registro" className="text-emerald-700 hover:underline">Regístrate</Link>
         </p>

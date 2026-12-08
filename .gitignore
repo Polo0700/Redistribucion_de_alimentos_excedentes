@@ -25,3 +25,8 @@ dist-ssr
 
 # Notas personales del alumno (no subir)
 /no subir/
+
+# Variables de entorno locales (solo llaves públicas de Vite)
+.env
+.env.*
+!.env.example

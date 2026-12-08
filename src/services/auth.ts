@@ -50,6 +50,17 @@ export async function iniciarSesion(correo: string, password: string): Promise<S
   return sesion
 }
 
+export async function iniciarSesionGoogle(idToken: string): Promise<SesionCliente> {
+  const respuesta = await publicRequest('auth/google', {
+    metodo: 'POST',
+    cuerpo: { id_token: idToken },
+  })
+  const cuerpo = await leerJson<RespuestaAuth>(respuesta)
+  const sesion: SesionCliente = { token: cuerpo.token, usuario: cuerpo.usuario }
+  guardarSesion(sesion)
+  return sesion
+}
+
 export async function cerrarSesion(): Promise<void> {
   try {
     await privateFetch('logout', { metodo: 'POST' })
