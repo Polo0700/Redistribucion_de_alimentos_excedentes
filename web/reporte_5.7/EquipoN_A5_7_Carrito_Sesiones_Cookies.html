@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Práctica 5.7 - Carrito, Sesiones y Cookies</title>
+  <style>
+    @page { size: A4; margin: 20mm 18mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1f2937;
+      font-size: 11pt;
+      line-height: 1.55;
+      margin: 0;
+    }
+    h1, h2, h3 { color: #065f46; margin-top: 0; }
+    h1 { font-size: 20pt; text-align: center; margin-bottom: 6pt; }
+    h2 {
+      font-size: 14pt;
+      border-bottom: 2px solid #047857;
+      padding-bottom: 4pt;
+      margin-top: 20pt;
+      margin-bottom: 10pt;
+    }
+    h3 { font-size: 12pt; margin-top: 14pt; margin-bottom: 6pt; }
+    p { margin: 6pt 0; text-align: justify; }
+    ul, ol { margin: 6pt 0 6pt 18pt; }
+    li { margin-bottom: 4pt; }
+    code {
+      background: #f3f4f6;
+      padding: 1pt 4pt;
+      border-radius: 3pt;
+      font-family: Consolas, monospace;
+      font-size: 9.5pt;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 9.5pt; }
+    th, td { border: 1px solid #d1d5db; padding: 6pt 8pt; text-align: left; vertical-align: top; }
+    th { background: #ecfdf5; color: #065f46; font-weight: bold; }
+    .cover {
+      text-align: center;
+      page-break-after: always;
+      padding-top: 45mm;
+    }
+    .cover .materia {
+      font-size: 12pt;
+      font-weight: bold;
+      letter-spacing: 1pt;
+      margin-bottom: 24pt;
+    }
+    .cover .practica { font-size: 16pt; font-weight: bold; margin-bottom: 10pt; }
+    .cover .titulo { font-size: 13pt; margin-bottom: 30pt; }
+    .cover table { margin: 0 auto; border-collapse: collapse; font-size: 11pt; }
+    .cover td { padding: 5pt 12pt; text-align: left; border: none; }
+    .cover .label { font-weight: bold; color: #047857; }
+    .placeholder-box {
+      border: 2px dashed #9ca3af;
+      background: #f9fafb;
+      min-height: 62mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #6b7280;
+      font-size: 10.5pt;
+      padding: 12pt;
+      page-break-inside: avoid;
+      margin: 8pt 0 4pt 0;
+    }
+    .figura { page-break-before: always; }
+    .figura:first-of-type { page-break-before: auto; }
+    .caption {
+      font-size: 9.5pt;
+      color: #4b5563;
+      text-align: center;
+      margin-top: 4pt;
+      margin-bottom: 14pt;
+    }
+    .nota {
+      background: #ecfdf5;
+      border-left: 4px solid #047857;
+      padding: 8pt 10pt;
+      margin: 10pt 0;
+      font-size: 10pt;
+    }
+    .section-break { page-break-before: always; }
+    .small { font-size: 9.5pt; color: #6b7280; }
+  </style>
+</head>
+<body>
+
+  <section class="cover">
+    <div class="materia">NOMBRE DE LA MATERIA</div>
+    <div class="practica">PRÁCTICA 5.7</div>
+    <div class="titulo">Carrito de Compras, Lista de Deseos y Gestión de Apartados mediante Sesiones o Cookies</div>
+    <table>
+      <tr><td class="label">Equipo:</td><td>EQUIPO XX</td></tr>
+      <tr><td class="label">Integrantes:</td><td>APELLIDO1, NOMBRE1<br>APELLIDO2, NOMBRE2<br>APELLIDO3, NOMBRE3</td></tr>
+      <tr><td class="label">Fecha:</td><td>DICIEMBRE 2026</td></tr>
+    </table>
+    <p class="small" style="margin-top:35pt;">Sustituir los textos en MAYÚSCULAS por los datos reales del equipo, ordenados alfabéticamente por primer apellido.</p>
+  </section>
+
+  <h2 class="section-break">Enlaces del proyecto</h2>
+  <table>
+    <tr><th>Recurso</th><th>Enlace público</th></tr>
+    <tr><td>Repositorio del Proyecto HTTP Cliente</td><td>PEGAR_ENLACE_DE_GITHUB</td></tr>
+    <tr><td>Video demostrativo (máximo 10 minutos)</td><td>PEGAR_ENLACE_DEL_VIDEO</td></tr>
+  </table>
+  <div class="nota">
+    El video debe mostrar: catálogo funcionando, agregar productos al carrito, modificar información,
+    lista de deseos, apartados, uso de sesiones/cookies y navegación completa.
+  </div>
+
+  <h2>1. Descripción de la Arquitectura del Cliente Público</h2>
+
+  <p>
+    La práctica se integró <strong>sobre el Proyecto HTTP Cliente ya existente</strong> (React 19 + Vite 8 +
+    TypeScript 7 + Tailwind 4 + React Router 7), conservando la plantilla visual, el menú público, el catálogo,
+    la vista de detalle, los servicios de consumo de API y la navegación de las prácticas 5.3 y 5.4.
+    No se modificó Laravel ni se crearon endpoints nuevos.
+  </p>
+
+  <h3>1.1 Tecnología y estructura de vistas</h3>
+  <ul>
+    <li><code>src/services/temporal.ts</code>: único dueño del almacenamiento temporal; lee y escribe las tres claves y valida cantidades.</li>
+    <li><code>src/context/TemporalContext.tsx</code>: Provider que sincroniza el storage con el estado de React y expone acciones y contadores.</li>
+    <li><code>src/pages/CartPage.tsx</code>, <code>WishlistPage.tsx</code> y <code>ReservationsPage.tsx</code>: vistas de carrito, favoritos y apartados.</li>
+    <li><code>CatalogPage.tsx</code> y <code>ProductDetailPage.tsx</code>: botones para agregar al carrito, guardar en favoritos y apartar.</li>
+    <li><code>src/layout/PublicLayout.tsx</code>: indicadores numéricos (badges) en el menú principal.</li>
+  </ul>
+
+  <h3>1.2 Servicio HTTP sin autenticación</h3>
+  <p>
+    Se conservó el contrato real ya implementado: base <code>http://127.0.0.1:8000/api/v1/cliente</code>,
+    con <code>getCatalogoPublico()</code> → <code>GET /catalogo</code> (paginado) y
+    <code>getDetalleRecurso(id)</code> → <code>GET /catalogo/{id}</code>. Las peticiones usan solo
+    <code>Accept: application/json</code>: no se envía encabezado <code>Authorization</code> ni token.
+    <code>CatalogoItem</code> expone <code>id_alimento</code>, <code>id_categoria</code>, <code>nombre</code>,
+    <code>descripcion</code>, <code>estado</code>, <code>imagen_url</code> y <code>categoria</code>.
+  </p>
+  <div class="nota">
+    El enunciado menciona precio e importe parcial, pero la API del proyecto no expone precio y se trata de
+    redistribución de alimentos. Por eso el carrito muestra <strong>"Sin costo · Donación"</strong> y los totales
+    se expresan en <strong>kilogramos a distribuir</strong>, sin inventar datos que no vienen del servicio.
+  </div>
+
+  <h3>1.3 Hidratación de datos</h3>
+  <p>
+    El almacenamiento guarda únicamente identificadores, cantidades y fechas. Cada vista realiza una sola
+    llamada al catálogo, construye un mapa por <code>id_alimento</code> y toma de la API el nombre, la imagen,
+    la categoría y la descripción. Así se cumple la instrucción de no almacenar el producto completo y la
+    información mostrada siempre está actualizada.
+  </p>
+
+  <h2>2. Mecanismo de almacenamiento temporal</h2>
+  <p>
+    Se seleccionó un <strong>mecanismo equivalente a sesiones y cookies</strong> mediante la Web Storage API
+    del navegador: <code>sessionStorage</code> para las operaciones de la visita activa y
+    <code>localStorage</code> para la preferencia persistente del visitante.
+  </p>
+  <table>
+    <tr>
+      <th>Dato</th><th>Mecanismo</th><th>Clave</th><th>Permanencia</th><th>Lectura y actualización</th>
+    </tr>
+    <tr>
+      <td>Carrito</td><td>sessionStorage</td><td><code>cliente_carrito_v1</code></td>
+      <td>Hasta cerrar la pestaña</td>
+      <td><code>leerEstado()</code> al iniciar; cada acción escribe con <code>guardarCarrito()</code> y actualiza React.</td>
+    </tr>
+    <tr>
+      <td>Apartados</td><td>sessionStorage</td><td><code>cliente_apartados_v1</code></td>
+      <td>Hasta cerrar la pestaña</td>
+      <td><code>leerEstado()</code> al iniciar; <code>guardarApartados()</code> en crear, cancelar y limpiar vencidos.</td>
+    </tr>
+    <tr>
+      <td>Favoritos</td><td>localStorage</td><td><code>cliente_favoritos_v1</code></td>
+      <td>Persiste tras cerrar y reiniciar el navegador</td>
+      <td><code>leerEstado()</code> al iniciar; <code>guardarFavoritos()</code> al agregar o quitar.</td>
+    </tr>
+  </table>
+  <p>
+    La lectura es defensiva: un valor ausente, corrupto o que no sea arreglo se interpreta como lista vacía,
+    mediante <code>try/catch</code> en la función genérica <code>leer()</code>. El Provider además escucha el
+    evento <code>storage</code> para reflejar cambios realizados en otra pestaña.
+  </p>
+
+  <h2>3. Carrito de compras</h2>
+  <p>
+    El módulo permite agregar alimentos desde el catálogo y desde el detalle, visualizar los elementos con
+    imagen, nombre y categoría obtenidos de la API, modificar cantidades en kilogramos, eliminar una línea,
+    vaciar el carrito y consultar subtotal y total. El resumen indica <em>Sin costo · Donación</em>.
+  </p>
+  <table>
+    <tr><th>Función</th><th>Responsabilidad</th></tr>
+    <tr><td><code>leerEstado()</code></td><td>Devuelve <code>{ carrito, favoritos, apartados }</code>; si una clave falla, devuelve <code>[]</code>.</td></tr>
+    <tr><td><code>guardarCarrito(lineas)</code></td><td>Serializa las líneas en <code>cliente_carrito_v1</code>.</td></tr>
+    <tr><td><code>normalizarCantidad(valor)</code></td><td>Rechaza valores no finitos o menores/iguales a cero con <code>Cantidad inválida</code>.</td></tr>
+    <tr><td><code>agregarCarrito(id, cantidad)</code></td><td>Agrega o acumula kilogramos de un mismo alimento.</td></tr>
+    <tr><td><code>cambiarCantidad(id, cantidad)</code></td><td>Actualiza la cantidad validando el mínimo.</td></tr>
+    <tr><td><code>quitarCarrito(id)</code> / <code>vaciarCarrito()</code></td><td>Elimina una línea o limpia todo el carrito.</td></tr>
+  </table>
+
+  <h2>4. Lista de deseos o favoritos</h2>
+  <p>
+    La vista de favoritos muestra imagen, nombre, categoría y fecha de agregado. Permite volver al detalle,
+    pasar un alimento al carrito y quitarlo. Los elementos repetidos no se duplican y se conserva la fecha
+    original. Al estar en <code>localStorage</code>, la lista sobrevive al cierre del navegador.
+  </p>
+  <table>
+    <tr><th>Función</th><th>Responsabilidad</th></tr>
+    <tr><td><code>agregarFavorito(id)</code></td><td>Guarda el ID con la fecha actual; si ya existe, no hace nada.</td></tr>
+    <tr><td><code>quitarFavorito(id)</code></td><td>Elimina el favorito y reescribe la clave.</td></tr>
+    <tr><td><code>guardarFavoritos(favoritos)</code></td><td>Persiste la lista en <code>localStorage</code>.</td></tr>
+  </table>
+
+  <h2>5. Apartados o reservaciones</h2>
+  <p>
+    El formulario permite seleccionar un alimento disponible, indicar la cantidad en kilogramos y una fecha
+    límite (por defecto 48 horas). La vista muestra cada apartado con su alimento, cantidad, fecha de creación,
+    fecha límite y estado calculado <em>Activo</em> o <em>Vencido</em>, además de las acciones cancelar y
+    limpiar vencidos.
+  </p>
+  <table>
+    <tr><th>Función</th><th>Responsabilidad</th></tr>
+    <tr><td><code>crearApartado(id, cantidad, fechaLimite)</code></td><td>Valida cantidad y fecha; evita apartados activos duplicados.</td></tr>
+    <tr><td><code>cancelarApartado(id)</code></td><td>Quita el apartado de la lista temporal.</td></tr>
+    <tr><td><code>limpiarVencidos()</code></td><td>Elimina los apartados cuya fecha límite ya pasó.</td></tr>
+    <tr><td><code>estadoApartado(fechaLimite)</code></td><td>Calcula <code>activo</code> o <code>vencido</code> comparando con la fecha actual.</td></tr>
+  </table>
+
+  <h2>6. Integración con la API REST y experiencia del usuario</h2>
+  <ul>
+    <li>Los datos de las tres vistas se relacionan con la API mediante el <code>id_alimento</code>.</li>
+    <li>No se almacena información completa del producto: solo IDs, cantidades y fechas.</li>
+    <li>Los botones se deshabilitan cuando el alimento no existe o <code>estado === false</code>.</li>
+    <li>El menú muestra badges con la cantidad de elementos en carrito, favoritos y apartados activos.</li>
+    <li>Las imágenes usan <code>normalizarImagen()</code> y un placeholder cuando la URL falla.</li>
+    <li>Los estados de carga y contingencia evitan pantallas en blanco.</li>
+  </ul>
+
+  <h2>7. Validaciones y escenarios contemplados</h2>
+  <ul>
+    <li>Cantidades menores o iguales a cero, <code>NaN</code> o infinitas: se rechazan.</li>
+    <li>Productos inexistentes o no disponibles: se marcan y no se pueden agregar ni apartar.</li>
+    <li>Elementos repetidos: el carrito suma kilos; favoritos y apartados activos no se duplican.</li>
+    <li>Fecha límite pasada: se rechaza al crear el apartado.</li>
+    <li>Storage corrupto o inexistente: se interpreta como lista vacía.</li>
+    <li>Cerrar navegador: se pierden carrito y apartados; los favoritos permanecen.</li>
+    <li>Reiniciar sesión o expirar cookies: la información temporal se recupera según el mecanismo elegido.</li>
+  </ul>
+
+  <h2>8. Preparación para futura autenticación</h2>
+  <table>
+    <tr><th>Información actual (temporal)</th><th>Migración posterior a base de datos</th><th>Proceso que requerirá autenticación</th></tr>
+    <tr><td>Carrito en sessionStorage</td><td>Tabla de carrito asociada al <code>id_usuario</code></td><td>Consultar y modificar el carrito del usuario (5.9)</td></tr>
+    <tr><td>Favoritos en localStorage</td><td>Tabla de favoritos por usuario</td><td>Sincronizar preferencias entre dispositivos</td></tr>
+    <tr><td>Apartados en sessionStorage</td><td>Pedidos o reservaciones con estado y fecha límite</td><td>Crear pedidos, apartados y reservaciones (5.9)</td></tr>
+  </table>
+
+  <h2 class="section-break">9. Anexo de evidencias gráficas</h2>
+  <p class="small">Insertar capturas legibles con la fecha y hora del sistema operativo visibles en la barra de tareas.</p>
+
+  <div class="figura">
+    <h3>Figura 1. Código de almacenamiento temporal</h3>
+    <div class="placeholder-box">CAPTURA DEL ARCHIVO <code>src/services/temporal.ts</code></div>
+    <p class="caption">Figura 1. Funciones de lectura, escritura y validación.</p>
+  </div>
+
+  <div class="figura">
+    <h3>Figura 2. Configuración de sesiones o cookies</h3>
+    <div class="placeholder-box">CAPTURA DE LAS CLAVES EN APPLICATION / STORAGE DEL NAVEGADOR</div>
+    <p class="caption">Figura 2. Claves <code>cliente_carrito_v1</code>, <code>cliente_favoritos_v1</code> y <code>cliente_apartados_v1</code>.</p>
+  </div>
+
+  <div class="figura">
+    <h3>Figura 3. Vista del carrito</h3>
+    <div class="placeholder-box">CAPTURA DE /carrito CON DATOS E IMÁGENES DESDE LA API</div>
+    <p class="caption">Figura 3. Carrito hidratado, cantidades y total en kg.</p>
+  </div>
+
+  <div class="figura">
+    <h3>Figura 4. Vista de favoritos</h3>
+    <div class="placeholder-box">CAPTURA DE /favoritos</div>
+    <p class="caption">Figura 4. Lista de deseos con fecha de agregado.</p>
+  </div>
+
+  <div class="figura">
+    <h3>Figura 5. Vista de apartados</h3>
+    <div class="placeholder-box">CAPTURA DE /apartados CON ESTADOS ACTIVO Y VENCIDO</div>
+    <p class="caption">Figura 5. Apartados temporales con fecha límite.</p>
+  </div>
+
+  <div class="figura">
+    <h3>Figura 6. Datos cargados desde la API</h3>
+    <div class="placeholder-box">CAPTURA DE LA PESTAÑA NETWORK MOSTRANDO GET /catalogo SIN TOKEN</div>
+    <p class="caption">Figura 6. Respuesta JSON pública sin encabezado Authorization.</p>
+  </div>
+
+  <div class="figura">
+    <h3>Figura 7. Navegación del usuario</h3>
+    <div class="placeholder-box">CAPTURA DEL MENÚ CON LOS BADGES ACTUALIZADOS</div>
+    <p class="caption">Figura 7. Indicadores de carrito, favoritos y apartados.</p>
+  </div>
+
+  <h2>10. Repositorio actualizado</h2>
+  <p>
+    La implementación se encuentra en la rama <code>cliente/publico</code> del repositorio del Proyecto HTTP
+    Cliente. Se verificó con <code>npm run lint</code> y <code>npm run build</code> sin errores.
+  </p>
+
+</body>
+</html>
