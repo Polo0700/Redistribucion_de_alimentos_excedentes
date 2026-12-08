@@ -16,6 +16,7 @@ use App\Http\Controllers\ClienteCatalogoController;
 use App\Http\Controllers\ClienteDonacionController;
 use App\Http\Controllers\ClienteSolicitudController;
 use App\Http\Controllers\ClienteOperacionController;
+use App\Http\Middleware\AutorizaNivelAdmin;
 use App\Http\Middleware\EnsureEsAdmin;
 use App\Http\Middleware\EnsureEsCliente;
 use Illuminate\Support\Facades\Route;
@@ -77,7 +78,7 @@ Route::prefix('v1')->group(function () {
 Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
 
     // ---------------- Módulo administrativo (/api/v1/admin) ----------------
-    Route::prefix('admin')->middleware(EnsureEsAdmin::class)->group(function () {
+    Route::prefix('admin')->middleware([EnsureEsAdmin::class, AutorizaNivelAdmin::class])->group(function () {
 
         Route::post('/logout', [AuthAdminController::class, 'out'])->name('admin.logout');
 

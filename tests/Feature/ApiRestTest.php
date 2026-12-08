@@ -19,7 +19,7 @@ class ApiRestTest extends TestCase
             'username' => 'qa_admin',
             'password' => Hash::make('password123'),
             'activo' => $activo,
-            'nivel' => 1,
+            'nivel' => 3,
         ]);
     }
 
