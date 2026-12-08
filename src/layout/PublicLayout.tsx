@@ -5,10 +5,27 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { ShoppingCart, Heart, User, Calendar } from "lucide-react";
+import { useState } from "react";
+import { ShoppingCart, Heart, User, Calendar, Menu, X } from "lucide-react";
 import { useTemporal } from "../context/TemporalContext";
 import { cerrarSesion } from "../services/auth";
 import { leerSesion } from "../services/sesion";
+import { EQUIPO } from "../config";
+
+type Enlace = { to: string; texto: string; privado: boolean };
+
+const enlaces: Enlace[] = [
+  { to: "/catalogo", texto: "Catálogo", privado: false },
+  { to: "/informacion", texto: "Información", privado: false },
+  { to: "/apartados", texto: "Apartados", privado: false },
+  { to: "/panel", texto: "Panel", privado: true },
+  { to: "/mis-pedidos", texto: "Mis pedidos", privado: true },
+  { to: "/mis-apartados", texto: "Mis apartados", privado: true },
+  { to: "/mis-reservaciones", texto: "Mis reservaciones", privado: true },
+  { to: "/donar", texto: "Donar", privado: true },
+  { to: "/historial-pagos", texto: "Historial", privado: true },
+  { to: "/perfil", texto: "Mi perfil", privado: true },
+];
 /** Funcion que pinta el si esta activo
  * @param isActive: boolean que indica si la ruta esta activa
  * @returns string: retorna una cadena de texto con las clases de tailwind para el estilo del enlace
@@ -28,6 +45,8 @@ export function PublicLayout() {
   const location = useLocation();
   const sesion = leerSesion();
   const { contadores, limpiarTemporales } = useTemporal();
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const enlacesVisibles = enlaces.filter((e) => !e.privado || sesion);
   /**
    * Esta funcion solo cierra sesion y te redirige a la pagina de catalogo
    * no hace nada mas
@@ -55,47 +74,23 @@ export function PublicLayout() {
             Redistribución de Alimentos
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
-            <NavLink to="/catalogo" className={navClass}>
-              Catálogo
-            </NavLink>
-            <NavLink to="/informacion" className={navClass}>
-              Información
-            </NavLink>
-            <NavLink to="/apartados" className={navClass}>
-              Apartados
-            </NavLink>
-            {sesion && (
-              <NavLink to="/panel" className={navClass}>
-                Panel
+            {enlacesVisibles.map((enlace) => (
+              <NavLink key={enlace.to} to={enlace.to} className={navClass}>
+                {enlace.texto}
               </NavLink>
-            )}
-            {sesion && (
-              <NavLink to="/mis-pedidos" className={navClass}>
-                Mis pedidos
-              </NavLink>
-            )}
-            {sesion && (
-              <NavLink to="/mis-apartados" className={navClass}>
-                Mis apartados
-              </NavLink>
-            )}
-            {sesion && (
-              <NavLink to="/mis-reservaciones" className={navClass}>
-                Mis reservaciones
-              </NavLink>
-            )}
-            {sesion && (
-              <NavLink to="/historial-pagos" className={navClass}>
-                Historial
-              </NavLink>
-            )}
-            {sesion && (
-              <NavLink to="/perfil" className={navClass}>
-                Mi perfil
-              </NavLink>
-            )}
+            ))}
           </nav>
           <div className="flex items-center gap-3 text-gray-600">
+            <button
+              type="button"
+              className="rounded-md p-2 hover:bg-stone-100 md:hidden"
+              aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={menuAbierto}
+              aria-controls="menu-movil"
+              onClick={() => setMenuAbierto((abierto) => !abierto)}
+            >
+              {menuAbierto ? <X size={20} /> : <Menu size={20} />}
+            </button>
             <NavLink
               to="/favoritos"
               className="relative rounded-md p-2 hover:bg-stone-100"
@@ -159,6 +154,30 @@ export function PublicLayout() {
             )}
           </div>
         </div>
+        <div
+          id="menu-movil"
+          className={menuAbierto ? "border-t border-stone-200 md:hidden" : "hidden"}
+        >
+          <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
+            {enlacesVisibles.map((enlace) => (
+              <NavLink
+                key={enlace.to}
+                to={enlace.to}
+                className={({ isActive }) =>
+                  [
+                    "rounded-md px-2 py-2 text-sm",
+                    isActive
+                      ? "bg-emerald-50 font-medium text-emerald-700"
+                      : "text-gray-700 hover:bg-stone-100",
+                  ].join(" ")
+                }
+                onClick={() => setMenuAbierto(false)}
+              >
+                {enlace.texto}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-8">
@@ -167,7 +186,8 @@ export function PublicLayout() {
 
       <footer className="border-t border-stone-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-gray-500">
-          Proyecto cliente público · Diseño UI
+          <p>Proyecto cliente público · Diseño UI</p>
+          <p className="mt-1">Equipo: {EQUIPO.join(" · ")}</p>
         </div>
       </footer>
     </div>
