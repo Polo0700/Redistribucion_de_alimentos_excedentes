@@ -45,13 +45,13 @@ export default function PaymentResultPage() {
               No encontramos la sesión de pago.
             </h2>
             <p className="mt-2 text-sm text-gray-500">
-              Vuelve a iniciar el apoyo desde Pagar pedido.
+              Vuelve a iniciar el apoyo desde Apóyanos.
             </p>
             <Link
               to="/pago"
               className="mt-4 inline-block rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white"
             >
-              Ir a Pagar pedido
+              Ir a Apóyanos
             </Link>
           </>
         ) : loading ? (

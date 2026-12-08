@@ -322,7 +322,7 @@ export default function PaymentPage() {
               }
               className="mt-5 w-full rounded-lg bg-emerald-700 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-60"
             >
-              {enviando ? 'Abriendo Stripe...' : 'Apoyar y confirmar'}
+              {enviando ? 'Abriendo Stripe...' : 'Apóyanos y confirma'}
             </button>
 
             <div className="mt-3 text-center text-xs text-gray-500">
@@ -352,7 +352,7 @@ export default function PaymentPage() {
                 </dd>
               </div>
               <div className="flex justify-between gap-3 border-t border-stone-200 pt-2">
-                <dt className="font-medium">Total a pagar</dt>
+                <dt className="font-medium">Total del apoyo</dt>
                 <dd className="font-semibold text-emerald-700">
                   {valorApoyo ? `$${valorApoyo}.00 MXN` : '-'}
                 </dd>

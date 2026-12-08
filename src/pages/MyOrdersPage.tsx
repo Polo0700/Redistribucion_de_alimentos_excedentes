@@ -123,7 +123,7 @@ export default function MyOrdersPage() {
                 </Link>
                 {p.estado.toLowerCase() === 'pendiente' && (
                   <Link to="/pago" className="text-emerald-700 hover:underline">
-                    Pagar pedido
+                    Apóyanos
                   </Link>
                 )}
                 {!['cancelado', 'cancelada'].includes(p.estado) && (

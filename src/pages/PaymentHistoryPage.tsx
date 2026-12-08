@@ -27,11 +27,11 @@ export default function PaymentHistoryPage() {
   return (
     <div>
       <PageHeader
-        title="Historial de pagos"
-        description="Consulta tus pagos y confirmaciones."
+        title="Historial de apoyos"
+        description="Consulta tus apoyos y confirmaciones."
         action={
           <Link to="/pago" className="text-sm text-emerald-700 hover:underline">
-            Pagar pedido
+            Apóyanos
           </Link>
         }
       />
@@ -46,9 +46,9 @@ export default function PaymentHistoryPage() {
         <StateBlock title="No se pudo cargar el historial" description={error} />
       ) : pagos.length === 0 ? (
         <StateBlock
-          title="No hay pagos registrados"
+          title="No hay apoyos registrados"
           description="Tus confirmaciones aparecerán aquí."
-          actionLabel="Ir a confirmar"
+          actionLabel="Ir a apoyar"
           onAction={() => {
             window.location.href = '/pago'
           }}
@@ -60,7 +60,7 @@ export default function PaymentHistoryPage() {
               <tr>
                 <th className="px-4 py-3">Recurso</th>
                 <th className="px-4 py-3">Fecha/Hora</th>
-                <th className="px-4 py-3">Método de pago</th>
+                <th className="px-4 py-3">Método de apoyo</th>
                 <th className="px-4 py-3">Transacción</th>
                 <th className="px-4 py-3">Monto</th>
                 <th className="px-4 py-3">Estado</th>

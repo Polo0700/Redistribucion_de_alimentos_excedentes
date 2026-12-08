@@ -54,7 +54,7 @@ test('pagar pedido muestra el apoyo y el boton de Stripe', async ({ page }) => {
   await expect(page.getByRole('button', { name: '$50' })).toBeVisible()
   await expect(page.getByRole('button', { name: '$100' })).toBeVisible()
   await expect(page.getByRole('button', { name: '$200' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Apoyar y confirmar' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Apóyanos y confirma' })).toBeVisible()
   await expect(page.getByText(/confirmar sin apoyo/i)).toBeVisible()
 })
 
