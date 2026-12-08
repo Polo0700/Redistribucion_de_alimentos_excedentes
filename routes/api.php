@@ -13,6 +13,7 @@ use App\Http\Controllers\SolicitudController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\AuthClienteController;
 use App\Http\Controllers\ClienteAvatarController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\ClienteCatalogoController;
 use App\Http\Controllers\ClienteDonacionController;
 use App\Http\Controllers\ClienteSolicitudController;
@@ -59,6 +60,9 @@ Route::prefix('v1')->group(function () {
 
         // registro: también público, porque aún no existe la cuenta
         Route::post('/register', [AuthClienteController::class, 'registrar'])->name('cliente.register');
+
+        // login social: público, verifica el id_token de Google
+        Route::post('/auth/google', GoogleAuthController::class)->name('cliente.auth.google');
 
         // catálogo público consulta abierta sin token
         Route::get('/catalogo', [ClienteCatalogoController::class, 'index'])->name('cliente.catalogo.index');
