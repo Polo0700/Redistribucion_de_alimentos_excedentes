@@ -71,6 +71,21 @@ class RecaptchaRegistroTest extends TestCase
         $this->assertDatabaseCount('usuarios', 0);
     }
 
+    public function test_un_token_largo_de_recaptcha_es_aceptado(): void
+    {
+        $this->activarRecaptcha();
+        Http::fake([
+            'www.google.com/recaptcha/api/siteverify' => Http::response(['success' => true], 200),
+        ]);
+
+        $tokenLargo = str_repeat('a', 5000);
+
+        $this->postJson('/api/v1/cliente/register', $this->payload(['recaptcha_token' => $tokenLargo]))
+            ->assertStatus(201);
+
+        $this->assertDatabaseCount('usuarios', 1);
+    }
+
     public function test_con_recaptcha_desactivado_el_registro_sigue_funcionando(): void
     {
         config(['services.recaptcha.enabled' => false]);
