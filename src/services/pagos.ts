@@ -51,3 +51,29 @@ export async function crearPago(datos: DatosPago): Promise<Pago> {
   const cuerpo = (await respuesta.json()) as { pago: Pago }
   return cuerpo.pago
 }
+
+export type DatosCheckoutPago = {
+  tipo_recurso: TipoRecursoPago
+  id_solicitud?: number
+  id_operacion?: number
+  monto: number
+}
+
+// Apoyo voluntario con Stripe Checkout: devuelve la URL hospedada.
+export async function crearCheckoutPago(datos: DatosCheckoutPago): Promise<string> {
+  const respuesta = await privateFetch('pagos/checkout', {
+    metodo: 'POST',
+    cuerpo: datos,
+  })
+  const cuerpo = (await respuesta.json()) as { url: string }
+  return cuerpo.url
+}
+
+export async function confirmarPagoStripe(sessionId: string): Promise<Pago> {
+  const respuesta = await privateFetch('pagos/confirmar', {
+    metodo: 'POST',
+    cuerpo: { session_id: sessionId },
+  })
+  const cuerpo = (await respuesta.json()) as { pago: Pago }
+  return cuerpo.pago
+}

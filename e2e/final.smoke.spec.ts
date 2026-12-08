@@ -46,6 +46,18 @@ test('donar muestra los montos sugeridos y el monto libre', async ({ page }) => 
   await expect(page.locator('#monto_libre')).toBeVisible()
 })
 
+test('pagar pedido muestra el apoyo y el boton de Stripe', async ({ page }) => {
+  await loginDemo(page)
+  await page.goto('/pago')
+
+  await expect(page.getByText('Apóyanos y confirma tu pedido')).toBeVisible()
+  await expect(page.getByRole('button', { name: '$50' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '$100' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '$200' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Apoyar y confirmar' })).toBeVisible()
+  await expect(page.getByText(/confirmar sin apoyo/i)).toBeVisible()
+})
+
 test('donar/resultado sin session_id muestra un error claro', async ({ page }) => {
   await loginDemo(page)
   await page.goto('/donar/resultado')

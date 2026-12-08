@@ -14,6 +14,7 @@ import UserPanelPage from "./pages/UserPanelPage";
 import MyOrdersPage from "./pages/MyOrdersPage";
 import MyRequestsPage from "./pages/MyRequestsPage";
 import PaymentPage from "./pages/PaymentPage";
+import PaymentResultPage from "./pages/PaymentResultPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import ProfilePage from "./pages/ProfilePage";
 import RegistroDetallePage from "./pages/RegistroDetallePage";
@@ -57,6 +58,7 @@ export default function App() {
               element={<MisOperacionesPage tipo="reservacion" />}
             />
             <Route path="/pago" element={<PaymentPage />} />
+            <Route path="/pago/resultado" element={<PaymentResultPage />} />
             <Route path="/donar" element={<DonatePage />} />
             <Route path="/donar/resultado" element={<DonationResultPage />} />
             <Route path="/historial-pagos" element={<PaymentHistoryPage />} />
