@@ -30,6 +30,20 @@ export function errorMessage(error: unknown): string {
   if (error.status === null) {
     return 'No se pudo conectar con la API. Verifique que el servidor esté encendido.'
   }
+  // Errores de validación: mostrar el primer campo con problema.
+  if (error.campos) {
+    const primero = Object.values(error.campos)[0]?.[0]
+    if (primero) return primero
+  }
+  // Mensaje propio del backend (por ejemplo "Credenciales incorrectas" o
+  // "Donación rechazada."). Se ignora el mensaje técnico de respaldo.
+  if (
+    error.message &&
+    !error.message.startsWith('ERROR HTTP status:') &&
+    error.message !== 'Unauthenticated.'
+  ) {
+    return error.message
+  }
   return (
     MENSAJES_ERROR[error.status] ??
     `Parece que algo no funcionó. Código de error: ${error.status}.`
