@@ -1,6 +1,8 @@
 # Proyecto Final Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Cómo usar este plan:** ejecuta las tareas en orden. Cada tarea termina con pruebas en
+> verde y un commit en su rama; no avances con la suite roja. Marca las casillas (`- [ ]`).
+> El asistente revisa cada tarea antes de pasar a la siguiente.
 
 **Goal:** Publicar el cliente en la nube con las cuatro APIs de terceros funcionando: Cloudinary (avatar), Google (login), reCAPTCHA (registro) y Stripe Checkout (donación monetaria).
 
