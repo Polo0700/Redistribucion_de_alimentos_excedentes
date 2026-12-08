@@ -232,6 +232,8 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         // Confirmaciones y registro de transacciones.
         Route::get('/pagos', [ClientePagoController::class, 'index'])->name('cliente.pagos.index');
         Route::post('/pagos', [ClientePagoController::class, 'store'])->name('cliente.pagos.store');
+    Route::post('/pagos/checkout', [ClientePagoController::class, 'checkout'])->name('cliente.pagos.checkout');
+    Route::post('/pagos/confirmar', [ClientePagoController::class, 'confirmarStripe'])->name('cliente.pagos.confirmar');
         Route::get('/pagos/{pago}', [ClientePagoController::class, 'show'])->whereNumber('pago')->name('cliente.pagos.show');
 
     });

@@ -28,8 +28,14 @@ class StripeCheckoutService
     /**
      * @return array{id: string, url: string}
      */
-    public function crearSesion(int $montoMxn, int $idUsuario, string $successUrl, string $cancelUrl): array
-    {
+    public function crearSesion(
+        int $montoMxn,
+        int $idUsuario,
+        string $successUrl,
+        string $cancelUrl,
+        string $nombreProducto = 'Donación voluntaria - Redistribución de Alimentos',
+        array $metadata = [],
+    ): array {
         $respuesta = $this->cliente()->asForm()->post('https://api.stripe.com/v1/checkout/sessions', [
             'mode' => 'payment',
             'success_url' => $successUrl,
@@ -40,12 +46,15 @@ class StripeCheckoutService
                     'currency' => 'mxn',
                     'unit_amount' => $montoMxn * 100,
                     'product_data' => [
-                        'name' => 'Donación voluntaria - Redistribución de Alimentos',
+                        'name' => $nombreProducto,
                     ],
                 ],
                 'quantity' => 1,
             ]],
-            'metadata' => ['id_usuario' => (string) $idUsuario],
+            'metadata' => array_merge(
+                ['id_usuario' => (string) $idUsuario],
+                array_map('strval', $metadata),
+            ),
         ]);
 
         if (! $respuesta->successful() || ! $respuesta->json('id') || ! $respuesta->json('url')) {
